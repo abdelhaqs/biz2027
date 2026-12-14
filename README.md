@@ -1,21 +1,22 @@
-# Dark Kitchen Healthy Food à Kénitra
+# Pâtisserie sans gluten et sans sucre ajouté à Kénitra
 
-Étude de faisabilité et business plan (novembre–décembre 2026), en pages HTML statiques.
-
-Ouvrir `index.html` dans un navigateur, ou activer GitHub Pages sur la branche `main` (dossier racine).
+Étude du projet (décembre 2026) : cookies, brownies et gâteaux produits dans un garage de 40 m², vendus en précommande, en expédition et chez des revendeurs. Pages HTML statiques, publiables avec GitHub Pages (branche `main`, dossier racine).
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Accueil et verdict |
-| `etude.html` | Étude complète : marché, concurrence, carte, fournisseurs, équipement, réglementation, finances, marketing, risques, plan sur 90 jours |
-| `glovo.html` | Les 23 catégories Glovo à Kénitra |
-| `materiel.html` | Matériel minimum pour un garage de 40 m² |
-| `plateformes.html` | Glovo, Yassir et Google Maps à Kénitra et Rabat (relevés du 29/11 au 14/12/2026), liste filtrable des 193 restaurants Glovo de Kénitra |
-| `patisserie.html` | Pâtisserie sans sucre ajouté et sans gluten ou restaurant healthy : demande, concurrence, budget, coût d'une boîte, plan de test |
+| `index.html` | Accueil, verdict et prochaine étape |
+| `etude.html` | Demande, pourquoi la pâtisserie plutôt que le restaurant, concurrence sur Glovo, budget du garage, coût d'une boîte, plan de test sur 6 semaines |
+| `concurrence.html` | Acteurs sans gluten / sans sucre à Kénitra, Rabat, Salé et Casablanca, catalogue de chaque compte |
+| `tendances.html` | Tendances par catégorie et 109 publications Instagram (liste filtrable) |
+| `marche-local.html` | Signaux de demande dans les groupes Facebook, petits vendeurs en ligne, pâtissières recommandées, boutiques |
+
+Les données brutes (relevés du 14/12/2026) sont dans `data/*.csv`.
+
+Le projet de dark kitchen healthy (restaurant) a été mis de côté : ses pages restent dans l'historique Git (commit `453ee38`).
 
 ## Mettre à jour
 
-Les textes sont dans `src/*.md` (exportés de l'étude). Après modification :
+Textes dans `src/*.md`, données dans `src/data.py`. Puis :
 
 ```bash
 pip install markdown
