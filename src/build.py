@@ -10,7 +10,15 @@ PAGES = [
     ("etude.html", "etude.md", "Étude complète"),
     ("glovo.html", "glovo.md", "Catégories Glovo Kénitra"),
     ("materiel.html", "materiel.md", "Matériel minimum – garage 40 m²"),
+    ("plateformes.html", "plateformes.md", "Glovo, Yassir, Google Maps"),
+    ("patisserie.html", "patisserie.md", "Pâtisserie ou restaurant ?"),
 ]
+
+# Live filter for the full restaurant list (last table of plateformes.html)
+FILTER_JS = """<script>
+function filtrer(q){q=q.toLowerCase();var t=document.querySelectorAll('table');var rows=t[t.length-1].querySelectorAll('tbody tr');
+rows.forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().indexOf(q)>-1?'':'none';});}
+</script>"""
 
 # Chart placeholders from the export -> image files (matched on the title words)
 FIGURES = {
@@ -82,6 +90,8 @@ def convert(md_text):
 def main():
     for href, src, label in PAGES:
         body = convert((SRC / src).read_text(encoding="utf-8"))
+        if href == "plateformes.html":
+            body += FILTER_JS
         (OUT / href).write_text(page(label, body, href), encoding="utf-8")
 
     index = """
@@ -100,6 +110,12 @@ avec sa famille et si 60 % des ventes passent en direct (WhatsApp, Instagram) pl
   <a class="card" href="materiel.html"><h2>Matériel minimum – garage 40 m²</h2>
     <p>Budget de démarrage de 63 000 à 97 000 DH, liste du matériel avec prix relevés,
     plan d'aménagement et points à vérifier avant les travaux.</p></a>
+  <a class="card" href="plateformes.html"><h2>Glovo, Yassir, Google Maps</h2>
+    <p>Relevés du 29/11 au 14/12/2026 : 184 restaurants Glovo à Kénitra, comparaison avec Yassir,
+    prix des salades et bowls, restaurants à plus de 100 avis Google.</p></a>
+  <a class="card" href="patisserie.html"><h2>Pâtisserie ou restaurant ?</h2>
+    <p>Cookies et gâteaux sans sucre ajouté et sans gluten : demande, concurrence, budget
+    de 46 000 à 66 000 DH, coût d'une boîte et plan de test sur 6 semaines.</p></a>
 </div>
 <figure><img src="assets/img/scenarios-24-mois.png" alt="Résultat mensuel sur 24 mois, 4 scénarios">
 <figcaption>Résultat mensuel sur 24 mois selon le scénario</figcaption></figure>
