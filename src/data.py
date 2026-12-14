@@ -285,6 +285,23 @@ SIGNAUX = (
     ],
 )
 
+SUR_COMMANDE = (
+    ["Pâtisserie", "Ville", "Site web", "Instagram", "Commandes", "Remarque"],
+    [
+        ["Healthy'Z", "Kénitra", "Aucun mis en avant (fiches Zafaf.ma, haflaty.net)", "@healthyz__ (3 800)", "DM / WhatsApp 0705-969207, livraison dans tout le Maroc, aussi sur Glovo", "5/5 sur Google (28 avis) : concurrent n° 1"],
+        ["No Gluten House", "Kénitra", "Aucun", "@no_gluten_house (13 700)", "0617-251023 / 0772-349494, ou DM", "Vraie pâtisserie 100 % sans gluten, fait aussi du cake design"],
+        ["MyDeliss", "Kénitra", "Aucun (fiches sam.ma, noma.ma)", "@mydeliss_chocolaterie (17 300)", "0663-429209", "4,6/5 sur Google ; light et sans sucre ajouté, options pour diabétiques"],
+        ["Bouche Sucrée", "Kénitra", "Aucun (Zafaf.ma, allomariage.ma)", "@bouchesucree.ma (410)", "0661-688303", "4,5/5 ; gâteaux marocains et cookies, livraison"],
+        ["Dadiben", "Kénitra", "dadiben.ma", "@patisseriedadiben (2 300)", "0537-364841, Glovo", "Grosse maison, gâteaux de fête sur commande"],
+        ["La Kenoiserie", "Kénitra", "Aucun", "@lakenoiserie (9 100)", "0537-373781", "Grosse maison, gâteaux de fête sur commande"],
+        ["Smougen sans gluten", "Kénitra", "Aucun (Facebook)", "@smougen.sans_gluten", "0717-284083", "Épicerie sans gluten : revendeur possible"],
+        ["Daphné Bakery", "Kénitra", "daphnebakery.com", "—", "Commande en ligne sur le site", "Cookies et café : seul vrai site e-commerce trouvé à Kénitra"],
+        ["Cake By Hafida", "Rabat", "linktr.ee/cakebyhafida", "19 000 abonnés", "WhatsApp, paiement d'avance, réservation 7 jours avant", "4,8/5 (124 avis) sans boutique ; livre Rabat, Salé, Témara"],
+        ["Graine de Santé", "En ligne", "grainedesante.ma", "—", "Commande en ligne", "Gâteaux marocains sans gluten et sans sucre raffiné"],
+        ["Arbalou Shop", "En ligne", "arbaloushop.ma", "—", "Commande en ligne", "Épicerie sans gluten, livre Kénitra en 24 à 48 h"],
+    ],
+)
+
 SHEETS = {
     "sans-gluten-sans-sucre-kenitra": SANS_GLUTEN_KENITRA,
     "rabat-sale-sans-gluten-sans-sucre": RABAT_SALE,
@@ -294,4 +311,5 @@ SHEETS = {
     "facebook-groupes": FACEBOOK,
     "boutiques-kenitra": BOUTIQUES,
     "signaux-de-demande": SIGNAUX,
+    "patisseries-sur-commande-kenitra": SUR_COMMANDE,
 }

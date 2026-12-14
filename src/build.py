@@ -13,15 +13,22 @@ import markdown
 
 from data import PUBLICATIONS, SHEETS
 
+with open(Path(__file__).parent / "glovo.csv", encoding="utf-8") as _f:
+    _rows = list(csv.reader(_f))
+SHEETS["glovo-patisseries-rabat-casablanca"] = (_rows[0], [
+    r[:8] + [f"https://glovoapp.com/fr/ma/{r[0].lower()}/stores/{r[8]}"] for r in _rows[1:]])
+
 SRC = Path(__file__).parent
 OUT = SRC.parent
 DATA = OUT / "data"
 
 PAGES = [
-    ("etude.html", "etude.md", "L'étude"),
+    ("etude.html", "biscuiterie.md", "Étude de faisabilité"),
+    ("analyse-sans-gluten.html", "analyse-sans-gluten.md", "Première analyse"),
     ("concurrence.html", "concurrence.md", "Concurrence"),
     ("tendances.html", "tendances.md", "Produits qui marchent"),
     ("marche-local.html", "marche-local.md", "Marché local"),
+    ("glovo.html", "glovo.md", "Glovo Rabat et Casablanca"),
 ]
 
 FILTER_JS = """<script>
@@ -29,7 +36,7 @@ function filtrer(q){q=q.toLowerCase();var t=document.querySelectorAll('table');v
 rows.forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().indexOf(q)>-1?'':'none';});}
 </script>"""
 
-NUMERIC = {"Abonnés", "Likes", "Commentaires", "Fois cité", "Comptes", "Publications", "Likes cumulés", "Likes moyens"}
+NUMERIC = {"Note", "Avis", "Abonnés", "Likes", "Commentaires", "Fois cité", "Comptes", "Publications", "Likes cumulés", "Likes moyens"}
 
 
 def fmt(value):
@@ -117,7 +124,7 @@ def page(title, body, active):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · Pâtisserie sans gluten et sans sucre ajouté · Kénitra</title>
+<title>{title} · Biscuiterie en ligne · Kénitra</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -125,7 +132,7 @@ def page(title, body, active):
 <main class="wrap">
 {body}
 </main>
-<footer class="wrap">Projet de pâtisserie sans gluten et sans sucre ajouté à Kénitra · relevés de décembre 2026 ·
+<footer class="wrap">Biscuiterie en ligne fait maison à Kénitra · études et relevés de décembre 2026 ·
 données brutes dans le dossier <code>data/</code></footer>
 </body>
 </html>
@@ -133,30 +140,38 @@ données brutes dans le dossier <code>data/</code></footer>
 
 
 INDEX = """
-<h1>Pâtisserie sans gluten et sans sucre ajouté à Kénitra</h1>
-<p class="lead">Cookies, brownies et gâteaux produits dans un garage de 40 m² à la maison,
-vendus en précommande sur Instagram et WhatsApp, en expédition et chez des revendeurs.</p>
-<p class="verdict"><strong>Verdict : bon premier pas, à quatre conditions.</strong> Un labo dans le garage
-avec autorisation ONSSA, un garage 100 % sans gluten, dire « sans sucre ajouté » et non « pour diabétiques »,
-et vendre au-delà de Kénitra. Le créneau existe déjà (No Gluten House, MyDeliss, Healthy'Z) :
-il faudra se démarquer sur le prix, la livraison locale et le marocain du quotidien.</p>
+<h1>Biscuiterie en ligne fait maison à Kénitra</h1>
+<p class="lead">Cookies et biscuits, en gamme classique et en gamme healthy, produits dans le garage de 40 m²
+et vendus en ligne : Instagram, WhatsApp, expédition dans tout le Maroc, Glovo et revendeurs en complément.</p>
+<p class="verdict"><strong>Verdict : GO sous conditions, en démarrage léger.</strong> Besoin total ≈ 78 000 MAD
+(matériel minimum + 3 mois de charges). Le projet couvre ses frais dès ≈ 3,5 commandes par jour, mais ne paie
+correctement la famille qu'à partir de ≈ 10 commandes par jour. Conditions : 50 précommandes payées et
+3 revendeurs avant l'achat du matériel pro, autorisation ONSSA avant toute vente, coût matière ≤ 45 %,
+arrêt ou changement de cap sous 6 commandes par jour au 6e mois.</p>
 <div class="cards">
-  <a class="card" href="etude.html"><h2>L'étude</h2>
-    <p>Demande, budget du garage (46 000 à 66 000 DH), coût d'une boîte de cookies (28 à 44 DH)
-    et plan de test sur 6 semaines avant tout achat.</p></a>
+  <a class="card" href="etude.html"><h2>Étude de faisabilité</h2>
+    <p>Marché, concurrence, gamme de 10 produits avec coûts, équipement du garage, réglementation,
+    3 scénarios, marketing, risques et plan sur 90 jours.</p></a>
+  <a class="card" href="analyse-sans-gluten.html"><h2>Première analyse</h2>
+    <p>Pâtisserie sans sucre ajouté et sans gluten : demande (diabète, maladie cœliaque),
+    règles du « sans gluten », coût d'une boîte et plan de test sur 6 semaines.</p></a>
   <a class="card" href="concurrence.html"><h2>Concurrence</h2>
-    <p>Les acteurs sans gluten / sans sucre à Kénitra, Rabat, Salé et Casablanca,
-    leurs produits, leurs prix et les revendeurs possibles.</p></a>
+    <p>Pâtisseries sur commande de Kénitra et leurs sites web, acteurs sans gluten / sans sucre
+    à Kénitra, Rabat, Salé et Casablanca.</p></a>
   <a class="card" href="tendances.html"><h2>Produits qui marchent</h2>
-    <p>109 publications Instagram de 15 comptes : catégories les plus courantes,
-    celles qui font réagir, et le poids des influenceurs.</p></a>
+    <p>109 publications Instagram de 15 comptes : produits les plus courants,
+    ceux qui font réagir, et le poids des influenceurs.</p></a>
   <a class="card" href="marche-local.html"><h2>Marché local</h2>
     <p>Petits vendeurs en ligne, pâtissières recommandées dans les groupes Facebook,
     boutiques et demandes des habitants depuis 2019.</p></a>
+  <a class="card" href="glovo.html"><h2>Glovo Rabat et Casablanca</h2>
+    <p>114 établissements des rayons Sucré et Boulangerie, dont 59 vraies pâtisseries,
+    avec notes, avis et promotions.</p></a>
 </div>
 <h2>Prochaine étape</h2>
-<p>Test de 6 semaines : 4 recettes, 30 à 50 dégustations, 50 précommandes payées et 5 revendeurs démarchés.
-Le garage n'est aménagé que si le test atteint ces objectifs.</p>
+<p>Jours 1 à 15 : mettre au point 10 recettes au four domestique, calculer leur coût et tester leur conservation.
+Jours 16 à 35 : 30 dégustations, offre de précommande, démarchage de 5 revendeurs et 10 entreprises.
+Le garage n'est aménagé qu'après 50 précommandes payées et 3 revendeurs d'accord.</p>
 """
 
 

@@ -1,6 +1,6 @@
-# Pâtisserie sans sucre ajouté et sans gluten à Kénitra : l'étude
+# Première analyse : pâtisserie sans sucre ajouté et sans gluten
 
-Analyse du 14 décembre 2026 (le projet de restaurant healthy est mis de côté). Montants en dirhams. « relevé » = prix vu sur une annonce ou un site ; « estimation » = hypothèse à vérifier.
+Analyse du 14 décembre 2026, faite avant l'[étude complète de la biscuiterie](etude.html), qui la remplace pour le budget et les prix. Cette page reste utile pour la demande (diabète, maladie cœliaque), les règles du « sans gluten » et le plan de test. Montants en dirhams. « relevé » = prix vu sur une annonce ou un site ; « estimation » = hypothèse à vérifier.
 
 ## La réponse courte
 
