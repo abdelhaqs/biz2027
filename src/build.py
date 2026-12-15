@@ -92,6 +92,8 @@ def norm(name):
 
 # Name -> Instagram (or site) link, collected from every table that has one
 NAME_LINKS = {}
+# Names that have a Facebook page somewhere in the sheets
+FB_NAMES = set()
 
 
 def collect_links():
@@ -105,13 +107,21 @@ def collect_links():
                 if "instagram.com/" in url and "/p/" not in url:
                     NAME_LINKS.setdefault(norm(str(r[0])), url)
     for headers, rows in SHEETS.values():
+        if "Facebook" in headers:
+            i = headers.index("Facebook")
+            for r in rows:
+                if "facebook.com/" in str(r[i]):
+                    FB_NAMES.add(norm(str(r[0])))
+    for headers, rows in SHEETS.values():
         if "Site web" in headers:
             i = headers.index("Site web")
             for r in rows:
                 if str(r[i]).startswith("http"):
                     NAME_LINKS.setdefault(norm(str(r[0])), str(r[i]))
     for alias, key in {"healthyz": "healthyz", "nogluten house": "noglutenhousengh",
-                       "koulhani": "koulhani", "alaouisgf": "alaouisgfmorocco"}.items():
+                       "koulhani": "koulhani", "alaouisgf": "alaouisgfmorocco",
+                       "la brune": "labrunebrowniecookieshop",
+                       "equilibri.store": "equilibri"}.items():
         if key in NAME_LINKS:
             NAME_LINKS.setdefault(norm(alias), NAME_LINKS[key])
 
@@ -169,6 +179,25 @@ def cell(header, value, first=False):
     return doute(html.escape(text))
 
 
+SOCIAL = re.compile(r"https?://(?:[a-z]+\.)?(?:instagram|facebook)\.com/")
+
+
+def has_social(headers, row):
+    """True when the row shows an Instagram or Facebook page (link, @compte, or a known account for its name)."""
+    for h, v in zip(headers, row):
+        text = str(v)
+        if SOCIAL.search(text):
+            return True
+        if re.match(r"Oui \(.*Instagram", text):
+            return True
+        if not h.startswith("Note") and AT.search(text) and "tiktok.com" not in text and "youtube.com" not in text:
+            return True
+    name = norm(str(row[0]))
+    if name in {"milleundeliceskenitrafacebook"}:
+        name = "milleundeliceskenitra"
+    return name in FB_NAMES or bool(SOCIAL.match(NAME_LINKS.get(name, "")))
+
+
 def table(headers, rows):
     head = "".join(
         f'<th{" class=\"num\"" if h in NUMERIC else ""}>{html.escape(h)}</th>' for h in headers)
@@ -220,9 +249,12 @@ def convert(md_text):
         key = m.group(1)
         if key == "tendances":
             return table(*tendances())
-        return table(*SHEETS[key])
+        headers, rows = SHEETS[key]
+        if m.group(2) == "reseaux":  # only sellers with an Instagram or Facebook page
+            rows = [r for r in rows if has_social(headers, r)]
+        return table(headers, rows)
 
-    return re.sub(r"(?:<p>)?\{\{(?:table:)?([\w-]+)\}\}(?:</p>)?", repl, html_out)
+    return re.sub(r"(?:<p>)?\{\{(?:table:)?([\w-]+)(?:\|(\w+))?\}\}(?:</p>)?", repl, html_out)
 
 
 def nav(active):
