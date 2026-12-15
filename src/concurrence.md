@@ -23,9 +23,19 @@ Relevé du 14 décembre 2026 sur Instagram, Google et deux groupes Facebook de K
 - **Livrent déjà Kénitra :** [Graine de Santé](https://www.grainedesante.ma) (Témara), [Healthy'Z](https://www.instagram.com/healthyz__/), [Arbalou Shop](https://arbaloushop.ma).
 - [Cakes by Hafida](https://www.instagram.com/cakes_by_hafida/) (Rabat) montre qu'on peut avoir 124 avis Google à 4,8/5 sans boutique ouverte au public.
 
-<input id="filtre" type="search" placeholder="Filtrer (ville, nom, cookies…)" oninput="filtrer(this)">
+<input class="filtre" type="search" placeholder="Filtrer (ville, nom, cookies…)" oninput="filtrer(this)">
 
 {{table:patisseries-sur-commande-kenitra}}
+
+### Facebook et autres sites des pâtisseries sur commande (recherche du 15/12/2026)
+
+Pour chacune des 40 entreprises, une recherche de page Facebook, d'Instagram manquant et d'annonces ou fiches sur d'autres sites (Glovo, Restaurant Guru, Wanderlog, Atly…). Résultat : **4 pages Facebook, 3 Instagram en plus et 4 vendeurs avec d'autres fiches** ; pour 32 vendeurs, rien de plus que ce qui était déjà dans la feuille. Feuille d'origine : onglet « Réseaux et annonces » de [Pâtisseries sur commande](https://claude.ai/artifact/UDcjXDHRjmG3Hx3L8edhPz).
+
+Les lignes surlignées en jaune et la mention <mark class="doute">à vérifier</mark> signalent un lien trouvé par recherche mais pas confirmé : il peut s'agir d'un homonyme.
+
+<input class="filtre" type="search" placeholder="Filtrer (nom, Facebook, Glovo…)" oninput="filtrer(this)">
+
+{{table:reseaux-sur-commande}}
 
 ## Sans gluten / sans sucre à Kénitra
 

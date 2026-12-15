@@ -22,6 +22,16 @@ Le type est estimé d'après le nom, sans ouvrir chaque menu. Une boutique sans 
 
 ## Tous les établissements relevés
 
-<input id="filtre" type="search" placeholder="Filtrer (ville, nom, type, Oui / Partiel…)" oninput="filtrer(this)">
+<input class="filtre" type="search" placeholder="Filtrer (ville, nom, type, Oui / Partiel…)" oninput="filtrer(this)">
 
 {{table:glovo-patisseries-rabat-casablanca}}
+
+## Instagram, Facebook et autres sites des 115 établissements (recherche du 15/12/2026)
+
+Même ordre que la liste ci-dessus. **46 ont un Instagram trouvé, 51 une page Facebook, 21 apparaissent sur d'autres sites** (Restaurant Guru, HappyCow, Wanderlog, telecontact, articles de presse…) ; pour 36, aucun compte n'a pu être confirmé (souvent des homonymes). Une partie de la recherche s'est arrêtée faute de quota, c'est indiqué dans la note. Feuille d'origine : onglet « Réseaux et annonces » de [Pâtisseries Glovo Rabat et Casablanca](https://claude.ai/artifact/QBim8b67HPhytFEiUBAhpk).
+
+Les lignes surlignées en jaune et la mention <mark class="doute">à vérifier</mark> signalent un lien trouvé par recherche mais pas confirmé : il peut s'agir d'un homonyme.
+
+<input class="filtre" type="search" placeholder="Filtrer (ville, nom, Instagram, à vérifier…)" oninput="filtrer(this)">
+
+{{table:reseaux-glovo}}

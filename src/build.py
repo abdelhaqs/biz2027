@@ -18,6 +18,21 @@ with open(Path(__file__).parent / "glovo.csv", encoding="utf-8") as _f:
 SHEETS["glovo-patisseries-rabat-casablanca"] = (_rows[0], [
     r[:8] + [f"https://glovoapp.com/fr/ma/{r[0].lower()}/stores/{r[8]}"] for r in _rows[1:]])
 
+# Feuilles du 15/12 (liens réseaux, nouveaux vendeurs, TikTok, YouTube, sites web)
+FEUILLES = {
+    "reseaux-sur-commande": "reseaux-sur-commande.csv",
+    "reseaux-kenitra": "reseaux-kenitra.csv",
+    "nouveaux-vendeurs-kenitra": "nouveaux-vendeurs-kenitra.csv",
+    "tiktok-patisseries": "tiktok.csv",
+    "youtube-chaines": "youtube.csv",
+    "sites-web-patisseries": "sites-web.csv",
+    "reseaux-glovo": "reseaux-glovo.csv",
+}
+for _key, _file in FEUILLES.items():
+    with open(Path(__file__).parent / "feuilles" / _file, encoding="utf-8") as _f:
+        _rows = list(csv.reader(_f))
+    SHEETS[_key] = (_rows[0], [[int(v) if v.isdigit() else v for v in r] for r in _rows[1:]])
+
 SRC = Path(__file__).parent
 OUT = SRC.parent
 DATA = OUT / "data"
@@ -62,6 +77,11 @@ def short(url):
         return "@" + m.group(1)
     if "glovoapp.com" in url:
         return "page Glovo"
+    m = re.match(r"https?://(?:www\.)?(tiktok|youtube)\.com/(@[^/?#]+)", url)
+    if m:
+        return m.group(2)
+    if re.match(r"https?://(?:[a-z]+\.)?facebook\.com/", url):
+        return "page Facebook"
     return re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
 
 
@@ -96,13 +116,41 @@ def collect_links():
             NAME_LINKS.setdefault(norm(alias), NAME_LINKS[key])
 
 
+URL = re.compile(r"https?://[^\s;,]+")
+DOUTE = re.compile(r"à vérifier|à confirmer|à revoir", re.I)
+
+
+def doute(escaped):
+    """Show unsure matches (« à vérifier ») as unsure."""
+    return DOUTE.sub(lambda m: f'<mark class="doute">{m.group(0)}</mark>', escaped)
+
+
+def links_in_text(text):
+    """« Glovo : https://… ; Wanderlog : https://… » -> one link per URL, named by its label."""
+    out, last = [], 0
+    for m in URL.finditer(text):
+        before = text[last:m.start()]
+        lab = re.search(r"\s*([^;:\s][^;:]*?)\s*:\s*$", before)
+        if lab:
+            out.append(doute(html.escape(before[:lab.start(1)])))
+            out.append(a(m.group(0), lab.group(1).strip()))
+        else:
+            out.append(doute(html.escape(before)))
+            out.append(a(m.group(0), short(m.group(0))))
+        last = m.end()
+    out.append(doute(html.escape(text[last:])))
+    return "".join(out)
+
+
 AT = re.compile(r"(?<![\w/])@([A-Za-z0-9_][A-Za-z0-9._]*[A-Za-z0-9_])")
 
 
 def cell(header, value, first=False):
     text = fmt(value)
-    if text.startswith("http"):
+    if text.startswith("http") and not re.search(r"\s", text):
         return a(text, short(text))
+    if "http" in text:
+        return links_in_text(text)
     if header == "Lien" and re.fullmatch(r"[\w-]{8,}", text):
         return a(f"https://www.instagram.com/p/{text}/", "voir le post")
     if first and norm(text) in NAME_LINKS and "@" not in text:
@@ -114,11 +162,11 @@ def cell(header, value, first=False):
             out.append(a(f"https://www.instagram.com/{m.group(1)}/", m.group(0)))
             last = m.end()
         out.append(html.escape(text[last:]))
-        return "".join(out)
+        return doute("".join(out))
     if header == "Date" and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
         y, m, d = text.split("-")
         return f'<span data-sort="{text}">{d}/{m}/{y}</span>'
-    return html.escape(text)
+    return doute(html.escape(text))
 
 
 def table(headers, rows):
@@ -129,7 +177,8 @@ def table(headers, rows):
         tds = "".join(
             f'<td{" class=\"num\"" if h in NUMERIC else ""}>{cell(h, v, i == 0 or h == "Compte")}</td>'
             for i, (h, v) in enumerate(zip(headers, row)))
-        body.append(f"<tr>{tds}</tr>")
+        unsure = "Facebook" in headers and any(DOUTE.search(str(v)) for v in row)
+        body.append(f'<tr class="doute">{tds}</tr>' if unsure else f"<tr>{tds}</tr>")
     return (f'<div class="table"><table><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
 
@@ -226,17 +275,17 @@ ce qu'il exige pour une production à domicile, car les textes ne prévoient pas
     <p>Pâtisserie sans sucre ajouté et sans gluten : demande (diabète, maladie cœliaque),
     règles du « sans gluten », coût d'une boîte et plan de test sur 6 semaines.</p></a>
   <a class="card" href="concurrence.html"><h2>Concurrence</h2>
-    <p>40 pâtisseries sur commande avec leurs sites web et Instagram, acteurs sans gluten / sans sucre
+    <p>40 pâtisseries sur commande avec leurs sites web, Instagram et pages Facebook, acteurs sans gluten / sans sucre
     à Kénitra, Rabat, Salé et Casablanca.</p></a>
   <a class="card" href="tendances.html"><h2>Produits qui marchent</h2>
     <p>109 publications Instagram de 15 comptes : produits les plus courants,
     ceux qui font réagir, et le poids des influenceurs.</p></a>
   <a class="card" href="marche-local.html"><h2>Marché local</h2>
-    <p>Petits vendeurs en ligne, pâtissières recommandées dans les groupes Facebook,
-    boutiques et demandes des habitants depuis 2019.</p></a>
+    <p>Petits vendeurs en ligne, 46 nouveaux vendeurs, Instagram et Facebook de 63 vendeurs,
+    comptes TikTok et YouTube, sites healthy avec prix, groupes Facebook et demandes des habitants.</p></a>
   <a class="card" href="glovo.html"><h2>Glovo Rabat et Casablanca</h2>
     <p>115 établissements des rayons Sucré et Boulangerie, dont 59 vraies pâtisseries,
-    avec notes, avis et promotions.</p></a>
+    avec notes, avis, promotions, Instagram et Facebook.</p></a>
 </div>
 <h2>Prochaine étape : le premier mois</h2>
 <ol>

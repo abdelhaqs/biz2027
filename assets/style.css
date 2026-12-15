@@ -41,5 +41,9 @@ figcaption { color: var(--quiet); font-size: 14px; margin-top: 6px; }
 .card h2 { font-size: 18px; margin: 0 0 6px; padding: 0; border: 0; }
 .card p { margin: 0; color: var(--quiet); font-size: 15px; }
 footer { color: var(--quiet); font-size: 13px; padding-bottom: 32px; border-top: 1px solid var(--rule); padding-top: 16px; }
-#filtre { width: 100%; max-width: 420px; padding: 8px 12px; font-size: 15px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
+#filtre, .filtre { width: 100%; max-width: 420px; padding: 8px 12px; font-size: 15px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
 td.num, th.num { text-align: right; white-space: nowrap; }
+mark.doute { background: #fff3bf; color: #7a5b00; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+tr.doute td { background: rgba(255, 214, 0, .08); }
+tr.doute td:first-child { box-shadow: inset 3px 0 0 #f0b400; }
+@media (prefers-color-scheme: dark) { mark.doute { background: #5c4a00; color: #ffe08a; } }
