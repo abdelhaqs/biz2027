@@ -1,6 +1,6 @@
 # Fiches techniques : 10 articles sans gluten ou sans sucre
 
-Fiches du 15 décembre 2026, pour 10 articles choisis dans le [relevé des pâtisseries de Casablanca et Rabat](sans-gluten-sucre-casa-rabat.html) : 5 sans gluten et 5 sans sucre ajouté, entre biscuits, gâteaux, pâtisserie marocaine et viennoiserie, tous faisables dans une cuisine de maison. Chaque fiche part d'une recette publique citée en bas de fiche.
+Fiches du 15 décembre 2026, pour 10 articles choisis dans le [relevé des pâtisseries de Casablanca et Rabat](sans-gluten-sucre.html) : 5 sans gluten et 5 sans sucre ajouté, entre biscuits, gâteaux, pâtisserie marocaine et viennoiserie, tous faisables dans une cuisine de maison. Chaque fiche part d'une recette publique citée en bas de fiche.
 
 ## À lire avant
 

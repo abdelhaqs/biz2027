@@ -40,15 +40,10 @@ OUT = SRC.parent
 DATA = OUT / "data"
 
 PAGES = [
-    ("maison.html", "maison.md", "Démarrer à la maison"),
-    ("analyse-patisserie-general.html", "analyse-patisserie-general.md", "Analyse pâtisserie"),
-    ("analyse-sans-gluten.html", "analyse-sans-gluten.md", "Analyse sans gluten"),
-    ("analyse-sans-sucre.html", "analyse-sans-sucre.md", "Analyse sans sucre"),
+    ("index.html", "plan.md", "Le plan"),
+    ("sans-gluten-sucre.html", "sans-gluten-sucre.md", "Sans gluten et sans sucre"),
     ("concurrence.html", "concurrence.md", "Concurrence"),
-    ("tendances.html", "tendances.md", "Produits qui marchent"),
-    ("marche-local.html", "marche-local.md", "Marché local"),
-    ("glovo.html", "glovo.md", "Glovo Rabat et Casablanca"),
-    ("sans-gluten-sucre-casa-rabat.html", "sans-gluten-sucre-casa-rabat.md", "Sans gluten et sans sucre Casa-Rabat"),
+    ("marche-local.html", "marche-local.md", "Marché local et tendances"),
     ("fiches-techniques.html", "fiches-techniques.md", "Fiches techniques"),
 ]
 
@@ -160,8 +155,21 @@ def links_in_text(text):
 AT = re.compile(r"(?<![\w/])@([A-Za-z0-9_][A-Za-z0-9._]*[A-Za-z0-9_])")
 
 
+PHONE = re.compile(r"(?:\+212[\s.-]?|\b0)[5-7](?:[\s.-]?\d){8}\b")
+
+
+def no_phone(text):
+    """Phone numbers stay in data/ only, never on the pages."""
+    if not PHONE.search(text):
+        return text
+    text = PHONE.sub("", text)
+    text = re.sub(r"\(\s*\)|(?:\s*[,;/·|]\s*){2,}", " ; ", text)
+    text = re.sub(r"(?:WhatsApp|Tél\.?|Téléphone|tel)\s*:?\s*(?=$|[;,])", "", text, flags=re.I)
+    return re.sub(r"^[\s,;/·|:-]+|[\s,;/·|:-]+$", "", text)
+
+
 def cell(header, value, first=False):
-    text = fmt(value)
+    text = no_phone(fmt(value))
     if text.startswith("http") and not re.search(r"\s", text):
         return a(text, short(text))
     if "http" in text:
@@ -211,7 +219,7 @@ def table(headers, rows):
         tds = "".join(
             f'<td{" class=\"num\"" if h in NUMERIC else ""}>{cell(h, v, i == 0 or h == "Compte")}</td>'
             for i, (h, v) in enumerate(zip(headers, row)))
-        unsure = "Facebook" in headers and any(DOUTE.search(str(v)) for v in row)
+        unsure = ("Facebook" in headers or "Lien sûr ?" in headers) and any(DOUTE.search(str(v)) for v in row)
         body.append(f'<tr class="doute">{tds}</tr>' if unsure else f"<tr>{tds}</tr>")
     return (f'<div class="table"><table><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
@@ -251,19 +259,312 @@ def convert(md_text):
     html_out = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', html_out)
 
     def repl(m):
-        key = m.group(1)
+        kind, key, opt = m.group(1) or "table", m.group(2), m.group(3)
+        if kind == "chart":
+            return CHARTS[key]()
         if key == "tendances":
             return table(*tendances())
-        headers, rows = SHEETS[key]
-        if m.group(2) == "reseaux":  # only sellers with an Instagram or Facebook page
+        headers, rows = VIEWS[key] if key in VIEWS else SHEETS[key]
+        if opt == "reseaux":  # only sellers with an Instagram or Facebook page
             rows = [r for r in rows if has_social(headers, r)]
+        if kind == "liste":
+            return liste(headers, rows, LISTES.get(key, "nom, ville…"))
         return table(headers, rows)
 
-    return re.sub(r"(?:<p>)?\{\{(?:table:)?([\w-]+)(?:\|(\w+))?\}\}(?:</p>)?", repl, html_out)
+    return re.sub(r"(?:<p>)?\{\{(?:(table|liste|chart):)?([\w-]+)(?:\|(\w+))?\}\}(?:</p>)?", repl, html_out)
+
+# ---------------------------------------------------------------- charts ---
+
+def num(value):
+    """'2k+' -> 2000, '500+' -> 500, '98%' -> 98, '' -> 0."""
+    text = str(value).replace(" ", "").replace(" ", "").replace("+", "").replace("%", "")
+    mult = 1000 if text.lower().endswith("k") else 1
+    text = text.rstrip("kK").replace(",", ".")
+    try:
+        return float(text) * mult
+    except ValueError:
+        return 0
+
+
+def dh(v):
+    return f"{v:,.0f}".replace(",", " ")
+
+
+def bars(title, items, unit="", note="", tone=""):
+    """Horizontal bar chart. items: (label_html, value[, shown_text])."""
+    top = max(v for _, v, *_ in items) or 1
+    rows = []
+    for label, value, *shown in items:
+        text = shown[0] if shown else dh(value) + unit
+        rows.append(
+            f'<div class="bar-row"><span class="bar-lab">{label}</span>'
+            f'<span class="bar-track"><span class="bar{tone}" style="width:{max(value / top * 100, 1.5):.1f}%"></span></span>'
+            f'<span class="bar-val">{text}</span></div>')
+    note = f'<p class="chart-note">{note}</p>' if note else ""
+    return f'<figure class="chart"><figcaption>{title}</figcaption>{"".join(rows)}{note}</figure>'
+
+
+def stacked(title, items, legend, note=""):
+    """Stacked bars. items: (label, [values], shown_text); legend: names of the parts."""
+    top = max(sum(v) for _, v, _ in items) or 1
+    rows = []
+    for label, values, shown in items:
+        segs = "".join(
+            f'<span class="bar part{i}" style="width:{v / top * 100:.1f}%" title="{legend[i]} : {dh(v)}"></span>'
+            for i, v in enumerate(values))
+        rows.append(f'<div class="bar-row"><span class="bar-lab">{label}</span>'
+                    f'<span class="bar-track stack">{segs}</span><span class="bar-val">{shown}</span></div>')
+    keys = "".join(f'<span><i class="part{i}"></i>{name}</span>' for i, name in enumerate(legend))
+    note = f'<p class="chart-note">{note}</p>' if note else ""
+    return (f'<figure class="chart"><figcaption>{title}</figcaption><div class="legend">{keys}</div>'
+            f'{"".join(rows)}{note}</figure>')
+
+
+def ig(handle, label=None):
+    return a(f"https://www.instagram.com/{handle}/", label or "@" + handle)
+
+
+def chart_budget():
+    return bars("Budget pour démarrer à la maison (≈ 3 830 DH)", [
+        ("Premier stock d'ingrédients", 1000, "≈ 1 000 DH"),
+        ("Four électrique 45 L (Jumia)", 849, "849 DH ✅"),
+        ("100 boîtes + autocollants", 650, "≈ 650 DH"),
+        ("Petit matériel (balance, plaques, bols, grille, boîtes)", 630, "≈ 630 DH"),
+        ("Publicité Instagram, 1er mois", 500, "≈ 500 DH"),
+        ("Batteur électrique (Jumia)", 199, "199 DH ✅"),
+    ], note="✅ prix vu en ligne le 15/12/2026, ≈ estimation. Un four à chaleur tournante (1 030 à 1 650 DH) cuit plus régulièrement.")
+
+
+def chart_boites():
+    return stacked("Ce que coûte et ce que rapporte chaque boîte (vente directe)", [
+        ("6 cookies classiques", [33, 57], "90 DH"),
+        ("6 cookies healthy", [43, 67], "110 DH"),
+        ("4 brownies", [30, 50], "80 DH"),
+    ], ["Coût (ingrédients, boîte, énergie)", "Ce qui reste"],
+        note="Coûts estimés, à vérifier chez un grossiste. Sur Glovo, la commission (≈ 25 à 30 %, non vérifiée) ne laisse qu'≈ 30 DH sur une box à 90 DH.")
+
+
+def chart_objectifs():
+    return bars("Boîtes à vendre par semaine (≈ 55 DH qui restent par boîte, ≈ 500 DH de frais par mois)", [
+        ("Couvrir les frais du mois", 2.5, "2 à 3"),
+        ("Rembourser les 4 000 DH en 3 mois", 8, "≈ 8"),
+        ("Gagner ≈ 3 000 DH de plus par mois", 15, "≈ 15"),
+    ], note="15 boîtes par semaine, c'est ≈ 2 à 3 heures de cuisson avec un four de 45 L.")
+
+
+def chart_ingredients():
+    return bars("Prix au kilo : ingrédients sans gluten et édulcorants", [
+        ("Sucre", 8, "≈ 8 DH"),
+        ("Farine de blé ordinaire", 8, "6 à 10 DH"),
+        ("Farine de riz sans gluten", 48, "48 DH ✅"),
+        ("Farine de maïs sans gluten", 59, "59 DH ✅"),
+        ("Poudre d'amande", 150, "≈ 150 DH"),
+        ("Xylitol", 458, "458 DH ✅"),
+        ("Érythritol", 538, "538 DH ✅"),
+    ], note="✅ prix normal lu le 15/12/2026 sur Marjane Mall ou Parachezvous (moins cher en promotion), ≈ estimation. L'érythritol sucre ≈ 30 % moins que le sucre : il en faut ≈ 1,3 g pour 1 g de sucre.")
+
+
+def chart_boite_healthy():
+    return stacked("Boîte de 250 g de cookies sans gluten : dattes ou érythritol, vendue 70 DH", [
+        ("Sucrée aux dattes (« sans sucre ajouté »)", [28, 42], "marge ≈ 42 DH"),
+        ("Sucrée à l'érythritol", [44, 26], "marge ≈ 26 DH"),
+    ], ["Coût", "Marge"],
+        note="Estimations. À 90 DH la boîte, la marge passe à ≈ 62 DH (dattes) et ≈ 46 DH (érythritol).")
+
+
+def chart_fiches():
+    rows = [("Brownie sans gluten", 6.2, 18), ("Ghriba aux amandes", 29.9, 55), ("Fekkas aux amandes", 18.6, 60),
+            ("Madeleines (12)", 27.7, 35), ("Cake citron", 25.7, 50), ("Cookies sans sucre", 38.5, 55),
+            ("Cornes de gazelle au xylitol (6)", 13.8, 29), ("Cake marbré à l'érythritol", 60.5, 69),
+            ("Brioche beldi à la stévia (6)", 16.7, 48), ("Cookies cacahuète à l'érythritol (8)", 108.9, 35)]
+    items = [(f'<a href="fiches-techniques.html">{n}</a>', [min(c, p), max(p - c, 0)],
+              f"{str(c).replace('.', ',')} / {p} DH") for n, c, p in rows]
+    return stacked("Les 10 fiches techniques : coût des ingrédients face au prix du modèle", items,
+                   ["Coût des ingrédients", "Écart avec le prix du modèle"],
+                   note="Coût des ingrédients seuls, sans emballage ni énergie. Les cookies au beurre de cacahuète coûtent plus cher (≈ 109 DH) que le prix du modèle (35 DH) : à revoir avant de vendre.")
+
+
+def chart_casa_enseignes():
+    from collections import Counter
+    headers, rows = SHEETS["sans-gluten-sucre-casa-rabat"]
+    count = Counter(r[0] for r in rows)
+    return bars("Articles sans gluten ou sans sucre vus sur le site de chaque enseigne (Casablanca, Rabat, Salé)",
+                [(html.escape(k), v) for k, v in count.most_common(10)], unit=" articles",
+                note="Leonidas est un catalogue de marque, Espace Mahaj une épicerie de produits importés.")
+
+
+def chart_casa_types():
+    headers, rows = SHEETS["sans-gluten-sucre-casa-rabat"]
+    sg = sum(1 for r in rows if r[6] == "oui")
+    ss = sum(1 for r in rows if r[7] == "oui")
+    both = sum(1 for r in rows if r[6] == "oui" and r[7] == "oui")
+    return bars(f"Sur les {len(rows)} articles relevés", [
+        ("Sans gluten", sg, f"{sg}"), ("Sans sucre (ou sans sucre ajouté)", ss, f"{ss}"),
+        ("Les deux à la fois", both, f"{both}")], tone=" alt",
+        note="D'après ce que dit chaque site ; les cas douteux (« sans sucre raffiné », « IG bas ») ne sont pas comptés.")
+
+
+def chart_casa_categories():
+    from collections import Counter
+    headers, rows = SHEETS["sans-gluten-sucre-casa-rabat"]
+    count = Counter(r[4] for r in rows if r[4] != "autre")
+    return bars("Ce qu'on trouve en sans gluten ou sans sucre (articles par catégorie)",
+                [(html.escape(k.capitalize()), v) for k, v in count.most_common(9)], unit="")
+
+
+def name_link(name, label=None):
+    url = NAME_LINKS.get(norm(name))
+    return a(url, label or name) if url else html.escape(label or name)
+
+
+def chart_kenitra_healthy():
+    return bars("Acteurs sans gluten et sans sucre à Kénitra (abonnés Instagram, 14/12/2026)", [
+        (name_link("MyDeliss"), 17000, "17 000"),
+        (name_link("No Gluten House (NGH)", "No Gluten House"), 14000, "14 000"),
+        (name_link("NGH Magasin (Aline)", "NGH Magasin (revendeur)"), 10400, "10 400"),
+        (name_link("Sans Sucre Market"), 4700, "4 700"),
+        (name_link("Magipain Bakery"), 4300, "4 300+"),
+        (name_link("Healthy'Z"), 3850, "3 850"),
+    ], note="Healthy'Z est le plus proche du projet : keto, sans sucre, sans gluten, vente en ligne et livraison dans tout le Maroc.")
+
+
+def chart_rabat_healthy():
+    headers, rows = SHEETS["rabat-sale-sans-gluten-sans-sucre"]
+    items = [(html.escape(r[0]) + f' <span class="muted">({r[1].split(" (")[0]})</span>', num(r[4])) for r in rows
+             if r[4] != "" and num(r[4]) < 50000]
+    items.sort(key=lambda x: -x[1])
+    return bars("Rabat et Salé : acteurs sans gluten et sans sucre (abonnés Instagram)", items[:10],
+                note="Hors références nationales : Les Ateliers Professionnels (211 000) et Ari Gâteau (87 000).")
+
+
+def chart_glovo_villes():
+    from collections import Counter
+    headers, rows = SHEETS["glovo-patisseries-rabat-casablanca"]
+    c = Counter((r[0], r[3]) for r in rows)
+    return stacked("Glovo : établissements des rayons Sucré et Boulangerie (14/12/2026)", [
+        (v, [c[(v, "Oui")], c[(v, "Partiel")], c[(v, "À vérifier")] + c[(v, "Non")]],
+         f"{c[(v, 'Oui')]} pâtisseries sur {sum(n for (vv, _), n in c.items() if vv == v)}")
+        for v in ("Casablanca", "Rabat")], ["Pâtisserie", "En partie (cookies, crêpes, chocolat…)", "Autre ou à vérifier"])
+
+
+def chart_glovo_top():
+    headers, rows = SHEETS["glovo-patisseries-rabat-casablanca"]
+    items = [(a(r[8], r[1]) + f' <span class="muted">({r[0]})</span>', num(r[6]), f"{r[6]} avis · {r[5]}")
+             for r in rows if r[3] in ("Oui", "Partiel")]
+    items.sort(key=lambda x: -x[1])
+    return bars("Les plus commandées sur Glovo à Rabat et Casablanca (nombre d'avis)", items[:10])
+
+
+def chart_glovo_kenitra():
+    return bars("À Kénitra sur Glovo : les enseignes sucrées les plus notées (avis, 14/12/2026)", [
+        ("Labrune (cookies et café)", 247, "247 · 98 %"), ("Mario Crepier", 131, "131 · 94 %"),
+        ("La Crêperie", 128, "128 · 86 %"), ("La Contessa Prestige", 90, "90 · 95 %"),
+        ("La Brune ValFleury", 82, "82 · 97 %"), ("Patata Club", 73, "73 · 83 %"),
+        ("THE HUNGER", 70, "70 · 88 %"), ("Crêpes59", 47, "47 · 91 %")],
+        note="18 enseignes sucrées sur 184 restaurants à Kénitra ; aucune ne se présente comme sans gluten ou sans sucre.")
+
+
+def chart_commande_abonnes():
+    headers, rows = SHEETS["patisseries-sur-commande-kenitra"]
+    items = [(html.escape(str(r[0])) + f' <span class="muted">({r[1]})</span>', num(r[8])) for r in rows if num(r[8])]
+    items.sort(key=lambda x: -x[1])
+    return bars("Pâtisseries sur commande : les plus suivies sur Instagram", items[:10], unit=" abonnés")
+
+
+def chart_likes():
+    headers, rows = tendances()
+    keep = [r for r in rows if r[4] != "—" and not r[0].startswith(("Autre", "Avis", "Menu"))]
+    keep.sort(key=lambda r: -r[4])
+    return bars("Likes moyens par publication, selon le produit montré (109 publications, 15 comptes)",
+                [(html.escape(r[0]), r[4]) for r in keep[:10]],
+                note="Les annonces (≈ 1 580 likes en moyenne) et les vidéos d'influenceurs ou avis clients (≈ 1 420) font 10 à 100 fois plus qu'une photo de produit.")
+
+
+def chart_comptes():
+    headers, rows = tendances()
+    keep = [r for r in rows if not r[0].startswith(("Autre", "Avis", "Menu"))]
+    keep.sort(key=lambda r: -r[1])
+    return bars("Les produits proposés par le plus de comptes", [(html.escape(r[0]), r[1]) for r in keep[:8]],
+                unit=" comptes", tone=" alt")
+
+
+def chart_tiktok():
+    headers, rows = SHEETS["tiktok-patisseries"]
+    items = [(html.escape(str(r[0])), num(r[5])) for r in rows if has_social(headers, r) and num(r[5])]
+    items.sort(key=lambda x: -x[1])
+    return bars("Vendeurs sur TikTok qui ont aussi un Instagram (abonnés TikTok, 14/12/2026)", items[:8])
+
+
+CHARTS = {
+    "budget": chart_budget, "boites": chart_boites, "objectifs": chart_objectifs,
+    "ingredients": chart_ingredients, "boite-healthy": chart_boite_healthy, "fiches": chart_fiches,
+    "casa-enseignes": chart_casa_enseignes, "casa-types": chart_casa_types, "casa-categories": chart_casa_categories,
+    "kenitra-healthy": chart_kenitra_healthy, "rabat-healthy": chart_rabat_healthy,
+    "glovo-villes": chart_glovo_villes, "glovo-top": chart_glovo_top, "glovo-kenitra": chart_glovo_kenitra,
+    "commande-abonnes": chart_commande_abonnes, "likes": chart_likes, "comptes": chart_comptes,
+    "tiktok": chart_tiktok,
+}
+
+
+# ----------------------------------------------- merged views for the pages ---
+
+def _by_name(key, col):
+    headers, rows = SHEETS[key]
+    i = headers.index(col)
+    return {norm(str(r[0])): r[i] for r in rows}
+
+
+def _short_note(note):
+    return "à vérifier" if DOUTE.search(str(note)) else ""
+
+
+def build_views():
+    views = {}
+    # Pâtisseries sur commande + their Facebook (same 40 rows), no phone column
+    h, rows = SHEETS["patisseries-sur-commande-kenitra"]
+    fb, ig2, nt = (_by_name("reseaux-sur-commande", c) for c in
+                   ("Facebook", "Instagram (si absent de la feuille)", "Note (recherche du 15/12)"))
+    views["sur-commande"] = (
+        ["Nom", "Ville", "Spécialité", "Site web", "Instagram", "Facebook", "Comment commander", "Abonnés", "Note Google", "Avis Google", "Lien sûr ?"],
+        [[r[0], r[1], r[2], r[3], r[4] or ig2.get(norm(str(r[0])), ""), fb.get(norm(str(r[0])), ""), r[6], r[8], r[9], r[10],
+          _short_note(nt.get(norm(str(r[0])), ""))] for r in rows])
+    # Glovo + Instagram/Facebook (same order)
+    h, rows = SHEETS["glovo-patisseries-rabat-casablanca"]
+    h2, rows2 = SHEETS["reseaux-glovo"]
+    views["glovo"] = (
+        ["Ville", "Nom", "Type (estimé)", "Pâtisserie ?", "Note", "Avis", "Promo (14 déc.)", "Instagram", "Facebook", "Lien sûr ?", "Lien"],
+        [[r[0], r[1], r[2], r[3], r[5], r[6], r[7], s[2], s[3], _short_note(s[5]), r[8]] for r, s in zip(rows, rows2)])
+    # Vendeurs de Kénitra: one list, with what they sell
+    sells = {}
+    for key, col in (("patisseries-en-ligne-kenitra", "Spécialités"), ("boutiques-kenitra", "Type"),
+                     ("tiktok-patisseries", "Ce qu'ils vendent ou publient"), ("sans-gluten-sans-sucre-kenitra", "Ce qu'ils vendent")):
+        for k, v in _by_name(key, col).items():
+            sells.setdefault(k, v)
+    h, rows = SHEETS["reseaux-kenitra"]
+    out = [[r[0], r[1], sells.get(norm(str(r[0])), ""), r[3], r[4], r[5], _short_note(r[6])] for r in rows]
+    h, rows = SHEETS["nouveaux-vendeurs-kenitra"]
+    out += [[r[0], r[1], "", r[4], r[5], r[6], _short_note(r[7])] for r in rows]
+    views["vendeurs-kenitra"] = (["Nom", "Type", "Ce qu'ils vendent", "Instagram", "Facebook", "Autres sites", "Lien sûr ?"], out)
+    return views
+
+
+VIEWS = build_views()
+
+LISTES = {
+    "sur-commande": "nom, ville, cookies…", "glovo": "ville, nom, Oui / Partiel…",
+    "vendeurs-kenitra": "nom, cake, brownie, à vérifier…", "publications-instagram": "compte, produit, catégorie…",
+    "sans-gluten-sucre-casa-rabat": "enseigne, article, oui…", "enseignes-sans-gluten-sucre-casa-rabat": "enseigne, ville…",
+}
+
+
+def liste(headers, rows, hint):
+    return (f'<details class="liste"><summary>Voir la liste complète ({len(rows)} lignes)</summary>'
+            f'<p><input class="filtre" type="search" placeholder="Filtrer ({html.escape(hint)})" oninput="filtrer(this)"></p>'
+            f'{table(headers, rows)}</details>')
 
 
 def nav(active):
-    links = ['<a href="index.html"%s>Accueil</a>' % (' class="active"' if active == "index.html" else "")]
+    links = []
     for href, _, label in PAGES:
         cls = ' class="active"' if href == active else ""
         links.append(f'<a href="{href}"{cls}>{label}</a>')
@@ -291,55 +592,6 @@ données brutes dans le dossier <code>data/</code></footer>
 """
 
 
-INDEX = """
-<h1>Biscuiterie en ligne fait maison à Kénitra</h1>
-<p class="lead">Cookies et biscuits, en gamme classique et en gamme healthy, produits à la maison
-et vendus en ligne : Instagram, WhatsApp, expédition dans tout le Maroc, Glovo et revendeurs en complément.</p>
-<p class="verdict"><strong>Commencer à la maison.</strong> Démarrer dans la cuisine
-coûte ≈ 4 000 DH (four 849 DH et batteur 199 DH sur Jumia, le reste estimé).
-Avec 3 boxes (cookies classiques, cookies healthy, brownies), il faut vendre ≈ 8 boîtes par semaine pour
-rembourser le matériel en 3 mois, et ≈ 15 pour gagner ≈ 3 000 DH par mois. Avant de vendre : demander à l'ONSSA de Kénitra
-ce qu'il exige pour une production à domicile, car les textes ne prévoient pas de règle particulière.</p>
-<div class="cards">
-  <a class="card" href="maison.html"><h2>Démarrer à la maison</h2>
-    <p>3 boxes, matériel à ≈ 4 000 DH, coût et prix de chaque boîte, nombre de boîtes à vendre
-    par semaine, règles ONSSA et premier mois semaine par semaine.</p></a>
-  <a class="card" href="analyse-patisserie-general.html"><h2>Analyse pâtisserie</h2>
-    <p>Pourquoi la pâtisserie, tendance, concurrence sur Glovo à Kénitra, statut
-    et plan de test sur 6 semaines.</p></a>
-  <a class="card" href="analyse-sans-gluten.html"><h2>Analyse sans gluten</h2>
-    <p>Maladie cœliaque, règle du zéro farine de blé, label « Sans Gluten »,
-    prix de la farine et le modèle Pâtisserie Katia.</p></a>
-  <a class="card" href="analyse-sans-sucre.html"><h2>Analyse sans sucre</h2>
-    <p>Diabète, « sans sucre ajouté » plutôt que « pour diabétiques »,
-    coût et marge d'une boîte aux dattes ou à l'érythritol.</p></a>
-  <a class="card" href="concurrence.html"><h2>Concurrence</h2>
-    <p>40 pâtisseries sur commande avec leurs sites web, Instagram et pages Facebook, acteurs sans gluten / sans sucre
-    à Kénitra, Rabat, Salé et Casablanca.</p></a>
-  <a class="card" href="tendances.html"><h2>Produits qui marchent</h2>
-    <p>109 publications Instagram de 15 comptes : produits les plus courants,
-    ceux qui font réagir, et le poids des influenceurs.</p></a>
-  <a class="card" href="marche-local.html"><h2>Marché local</h2>
-    <p>Petits vendeurs en ligne, 46 nouveaux vendeurs, Instagram et Facebook de 63 vendeurs,
-    comptes TikTok et YouTube, sites healthy avec prix, groupes Facebook et demandes des habitants.</p></a>
-  <a class="card" href="glovo.html"><h2>Glovo Rabat et Casablanca</h2>
-    <p>115 établissements des rayons Sucré et Boulangerie, dont 59 vraies pâtisseries,
-    avec notes, avis, promotions, Instagram et Facebook.</p></a>
-  <a class="card" href="sans-gluten-sucre-casa-rabat.html"><h2>Sans gluten et sans sucre Casa-Rabat</h2>
-    <p>525 articles sans gluten ou sans sucre relevés sur les sites de 10 enseignes,
-    sur 138 vérifiées à Casablanca et Rabat, avec prix et lien vers chaque produit.</p></a>
-  <a class="card" href="fiches-techniques.html"><h2>Fiches techniques</h2>
-    <p>10 articles (5 sans gluten, 5 sans sucre ajouté) : ingrédients en grammes,
-    méthode, cuisson, coût matière estimé et prix du modèle.</p></a>
-</div>
-<h2>Prochaine étape : le premier mois</h2>
-<ol>
-<li><strong>Semaine 1 :</strong> acheter le four, le batteur et le petit matériel ; tester les 3 recettes ; demander les prix à 2 grossistes.</li>
-<li><strong>Semaine 2 :</strong> appeler ou visiter l'ONSSA de Kénitra ; faire goûter 20 boîtes à la famille et aux amis.</li>
-<li><strong>Semaine 3 :</strong> ouvrir Instagram et WhatsApp Business, faire les photos, fixer les prix.</li>
-<li><strong>Semaine 4 :</strong> premières commandes des proches et de leurs contacts. Objectif : 8 boîtes dans la semaine.</li>
-</ol>
-"""
 
 
 def main():
@@ -354,7 +606,6 @@ def main():
         if "filtrer(" in body:
             body += FILTER_JS
         (OUT / href).write_text(page(label, body, href), encoding="utf-8")
-    (OUT / "index.html").write_text(page("Accueil", INDEX, "index.html"), encoding="utf-8")
 
 
 if __name__ == "__main__":

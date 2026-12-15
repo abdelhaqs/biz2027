@@ -4,19 +4,13 @@
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Accueil, verdict et prochaine étape |
-| `maison.html` | Étude simple pour démarrer à la maison : 3 boxes, matériel à ≈ 4 000 DH, coût et prix des boîtes, boîtes à vendre par semaine, règles ONSSA, premier mois |
-| `analyse-patisserie-general.html` | Analyse générale : pourquoi la pâtisserie, tendance, concurrence sur Glovo à Kénitra, statut, plan de test sur 6 semaines |
-| `analyse-sans-gluten.html` | Analyse sans gluten : maladie cœliaque, règle du zéro farine de blé, label, prix de la farine, modèle Pâtisserie Katia |
-| `analyse-sans-sucre.html` | Analyse sans sucre : diabète, « sans sucre ajouté » plutôt que « pour diabétiques », coût et marge d'une boîte |
-| `concurrence.html` | 40 pâtisseries sur commande avec site web, Instagram, plateformes et note Google (liste filtrable), puis leurs pages Facebook et autres fiches trouvées le 15/12 ; acteurs sans gluten / sans sucre à Kénitra, Rabat, Salé et Casablanca ; catalogue de chaque compte |
-| `tendances.html` | Tendances par catégorie et 109 publications Instagram (liste filtrable) |
-| `marche-local.html` | Signaux de demande dans les groupes Facebook, petits vendeurs en ligne, pâtissières recommandées, boutiques ; Instagram, Facebook et annonces de 63 vendeurs de Kénitra ; 46 nouveaux vendeurs (annuaires) ; comptes TikTok, chaînes YouTube et sites web healthy avec prix |
-| `glovo.html` | 115 établissements Glovo des rayons Sucré et Boulangerie à Rabat et Casablanca (liste filtrable), avec leurs Instagram, Facebook et autres fiches |
-| `sans-gluten-sucre-casa-rabat.html` | 525 articles sans gluten ou sans sucre relevés le 15/12 sur les sites de 10 enseignes de Casablanca et Rabat (liste filtrable), et les 138 enseignes vérifiées |
-| `fiches-techniques.html` | Fiches techniques de 10 articles (5 sans gluten, 5 sans sucre ajouté) : ingrédients, méthode, cuisson, coût matière estimé, sources |
+| `index.html` | Le plan : budget de départ, coût et prix des 3 boxes, boîtes à vendre par semaine, règles ONSSA, 6 premières semaines (graphiques) |
+| `sans-gluten-sucre.html` | Sans gluten et sans sucre : demande, règles, prix des ingrédients, 525 articles relevés à Casablanca et Rabat, coût des 10 fiches (graphiques et listes filtrables) |
+| `concurrence.html` | Concurrence : acteurs healthy de Kénitra, Rabat et Salé, 40 pâtisseries sur commande, Glovo Kénitra, Rabat et Casablanca (graphiques et listes filtrables) |
+| `marche-local.html` | Marché local et tendances : demandes des habitants, produits qui font réagir sur Instagram, vendeurs avec Instagram ou Facebook à suivre |
+| `fiches-techniques.html` | 10 fiches techniques sans gluten ou sans sucre |
 
-**Avant de rendre le site public :** certains tableaux contiennent des numéros de téléphone de vendeurs et des noms de personnes (pâtissières à domicile, membres de groupes Facebook). Les retirer ou les masquer d'abord.
+**Avant de rendre le site public :** les pages n'affichent plus de numéros de téléphone, mais les fichiers `data/*.csv` en contiennent encore, ainsi que des noms de pâtissières à domicile. Les retirer ou les masquer d'abord.
 
 Les données brutes (relevés des 14 et 15/12/2026) sont dans `data/*.csv`. Dans les tableaux, les noms, les @comptes et tous les liens sont cliquables (Instagram, Facebook, TikTok, YouTube, site, page Glovo, annuaires, post). Les correspondances non confirmées (« à vérifier ») sont surlignées en jaune : le compte trouvé peut être un homonyme.
 
