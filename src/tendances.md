@@ -20,6 +20,6 @@ Calculé à partir du tableau suivant (moyenne sur les publications dont les lik
 
 ## Toutes les publications relevées
 
-<input id="filtre" type="search" placeholder="Filtrer (compte, produit, catégorie…)" oninput="filtrer(this.value)">
+<input id="filtre" type="search" placeholder="Filtrer (compte, produit, catégorie…)" oninput="filtrer(this)">
 
 {{table:publications-instagram}}

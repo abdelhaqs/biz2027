@@ -1,6 +1,6 @@
 # Étude de faisabilité : biscuiterie en ligne fait maison (healthy et classique) à Kénitra
 
-Étude du 14 décembre 2026. Montants en dirhams (MAD).
+Étude du 14 décembre 2026. Montants en dirhams (MAD). Cette étude porte sur la version garage ; pour commencer à la maison avec ≈ 4 000 DH, voir [Démarrer à la maison](maison.html).
 
 ## Synthèse et verdict
 

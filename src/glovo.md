@@ -1,6 +1,6 @@
 # Pâtisseries sur Glovo à Rabat et Casablanca
 
-Relevé du 14 décembre 2026 : **23 vraies pâtisseries à Rabat et 36 à Casablanca**, sur 114 établissements relevés (50 à Rabat, 64 à Casablanca). Feuille d'origine : [Pâtisseries Glovo Rabat et Casablanca](https://claude.ai/artifact/QBim8b67HPhytFEiUBAhpk).
+Relevé du 14 décembre 2026 : **23 vraies pâtisseries à Rabat et 36 à Casablanca**, sur 115 établissements relevés (51 à Rabat, 64 à Casablanca ; Go Frero, spécialiste du cookie à Rabat, ajouté le 15/12). Feuille d'origine : [Pâtisseries Glovo Rabat et Casablanca](https://claude.ai/artifact/QBim8b67HPhytFEiUBAhpk).
 
 ## Ce qu'il faut retenir
 
@@ -22,6 +22,6 @@ Le type est estimé d'après le nom, sans ouvrir chaque menu. Une boutique sans 
 
 ## Tous les établissements relevés
 
-<input id="filtre" type="search" placeholder="Filtrer (ville, nom, type, Oui / Partiel…)" oninput="filtrer(this.value)">
+<input id="filtre" type="search" placeholder="Filtrer (ville, nom, type, Oui / Partiel…)" oninput="filtrer(this)">
 
 {{table:glovo-patisseries-rabat-casablanca}}

@@ -12,9 +12,18 @@ Relevé du 14 décembre 2026 sur Instagram, Google et deux groupes Facebook de K
 - **Revendeurs possibles à Kénitra :** NGH Magasin (10 400 abonnés), Smougen, l'épicerie Gourmandises ; à Salé, Régal Rabab.
 - **Comment se démarquer :** pas sur le principe du sans gluten / sans sucre, mais sur la livraison locale rapide, le prix, la régularité, et l'association sans gluten **et** sans sucre ajouté en version marocaine du quotidien (msemen, viennoiserie, gâteaux marocains), que personne ne couvre clairement à Kénitra.
 
-## Pâtisseries sur commande et sites web (Google, 14/12/2026)
+## Pâtisseries sur commande : sites web et Instagram (14-15/12/2026)
 
-Presque aucune pâtisserie de Kénitra n'a de site où commander : tout passe par Instagram et WhatsApp, avec une fiche sur des annuaires (Zafaf.ma, haflaty.net). Seules exceptions : dadiben.ma et daphnebakery.com. **Un site simple (par exemple sur github.io) serait un vrai moyen de se démarquer.** Cake By Hafida (Rabat) montre qu'on peut avoir 124 avis Google à 4,8/5 sans boutique ouverte au public, ce qui correspond au garage.
+40 entreprises (21 à Kénitra) : site web, Instagram, autres plateformes, façon de commander, note Google. Feuille d'origine : [Pâtisseries sur commande](https://claude.ai/artifact/UDcjXDHRjmG3Hx3L8edhPz).
+
+- **Instagram est la vitrine de presque tout le monde**, et la plupart prennent les commandes par message privé ou WhatsApp.
+- **À Kénitra, aucune pâtisserie sans sucre ou sans gluten n'a de vrai site e-commerce.** Seuls [dadiben.ma](http://dadiben.ma/) et [daphnebakery.com](https://daphnebakery.com) (cookies classiques) ont un site. Un site simple serait le premier de ce créneau à Kénitra.
+- **À Rabat et Casablanca, les acteurs healthy ont tous un site avec commande en ligne :** [Ari Gâteau](https://arigateau.com), [Rose Léon](https://roseleon.ma), [Hellow](https://www.hellow.ma), [Koul Hani](https://koulhani.com), [Equilibri](https://www.equilibri.store), [Assiette Saine](https://assiettesaine.com).
+- **Les petits vendeurs de cookies et brownies faits maison à Kénitra** sont tous sur Instagram : [EGO Cookies](https://www.instagram.com/ego.cookies/), [Kenitra Sweets](https://www.instagram.com/kenitra.sweets/), [Kenza's Bakery](https://www.instagram.com/kenzasbakery_/), [Nasmah Bakery](https://www.instagram.com/nasmah.bakery/), [Pookie Cookies](https://www.instagram.com/_pookiecookies_/) (lancé fin novembre 2026), [Chocolette](https://www.instagram.com/bliss_bites_officiel/).
+- **Livrent déjà Kénitra :** [Graine de Santé](https://www.grainedesante.ma) (Témara), [Healthy'Z](https://www.instagram.com/healthyz__/), [Arbalou Shop](https://arbaloushop.ma).
+- [Cakes by Hafida](https://www.instagram.com/cakes_by_hafida/) (Rabat) montre qu'on peut avoir 124 avis Google à 4,8/5 sans boutique ouverte au public.
+
+<input id="filtre" type="search" placeholder="Filtrer (ville, nom, cookies…)" oninput="filtrer(this)">
 
 {{table:patisseries-sur-commande-kenitra}}
 

@@ -23,7 +23,8 @@ OUT = SRC.parent
 DATA = OUT / "data"
 
 PAGES = [
-    ("etude.html", "biscuiterie.md", "Étude de faisabilité"),
+    ("maison.html", "maison.md", "Démarrer à la maison"),
+    ("etude.html", "biscuiterie.md", "Étude garage"),
     ("analyse-sans-gluten.html", "analyse-sans-gluten.md", "Première analyse"),
     ("concurrence.html", "concurrence.md", "Concurrence"),
     ("tendances.html", "tendances.md", "Produits qui marchent"),
@@ -32,11 +33,13 @@ PAGES = [
 ]
 
 FILTER_JS = """<script>
-function filtrer(q){q=q.toLowerCase();var t=document.querySelectorAll('table');var rows=t[t.length-1].querySelectorAll('tbody tr');
-rows.forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().indexOf(q)>-1?'':'none';});}
+function filtrer(input){var q=input.value.toLowerCase();var el=input.parentElement;
+while(el&&!(el.querySelector&&el.querySelector('table'))){el=el.nextElementSibling;}
+if(!el)return;el.querySelectorAll('tbody tr').forEach(function(tr){
+tr.style.display=tr.textContent.toLowerCase().indexOf(q)>-1?'':'none';});}
 </script>"""
 
-NUMERIC = {"Note", "Avis", "Abonnés", "Likes", "Commentaires", "Fois cité", "Comptes", "Publications", "Likes cumulés", "Likes moyens"}
+NUMERIC = {"Note", "Avis", "Note Google", "Avis Google", "Abonnés", "Likes", "Commentaires", "Fois cité", "Comptes", "Publications", "Likes cumulés", "Likes moyens"}
 
 
 def fmt(value):
@@ -45,11 +48,73 @@ def fmt(value):
     return str(value)
 
 
-def cell(header, value):
+def a(url, label):
+    return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(label)}</a>'
+
+
+def short(url):
+    """Readable label for a link: @compte for Instagram, the domain for a site."""
+    m = re.match(r"https?://(?:www\.)?instagram\.com/p/", url)
+    if m:
+        return "voir le post"
+    m = re.match(r"https?://(?:www\.)?instagram\.com/([^/?#]+)", url)
+    if m:
+        return "@" + m.group(1)
+    if "glovoapp.com" in url:
+        return "page Glovo"
+    return re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+
+
+def norm(name):
+    name = re.sub(r"\(.*?\)|@", "", name.lower())
+    return re.sub(r"[^a-z0-9]", "", name.replace("é", "e").replace("è", "e"))
+
+
+# Name -> Instagram (or site) link, collected from every table that has one
+NAME_LINKS = {}
+
+
+def collect_links():
+    for headers, rows in SHEETS.values():
+        for col in ("Instagram", "Lien"):
+            if col not in headers:
+                continue
+            i = headers.index(col)
+            for r in rows:
+                url = str(r[i])
+                if "instagram.com/" in url and "/p/" not in url:
+                    NAME_LINKS.setdefault(norm(str(r[0])), url)
+    for headers, rows in SHEETS.values():
+        if "Site web" in headers:
+            i = headers.index("Site web")
+            for r in rows:
+                if str(r[i]).startswith("http"):
+                    NAME_LINKS.setdefault(norm(str(r[0])), str(r[i]))
+    for alias, key in {"healthyz": "healthyz", "nogluten house": "noglutenhousengh",
+                       "koulhani": "koulhani", "alaouisgf": "alaouisgfmorocco"}.items():
+        if key in NAME_LINKS:
+            NAME_LINKS.setdefault(norm(alias), NAME_LINKS[key])
+
+
+AT = re.compile(r"(?<![\w/])@([A-Za-z0-9_][A-Za-z0-9._]*[A-Za-z0-9_])")
+
+
+def cell(header, value, first=False):
     text = fmt(value)
-    if header == "Lien" and text:
-        url = text if text.startswith("http") else f"https://www.instagram.com/p/{text}/"
-        return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">ouvrir</a>'
+    if text.startswith("http"):
+        return a(text, short(text))
+    if header == "Lien" and re.fullmatch(r"[\w-]{8,}", text):
+        return a(f"https://www.instagram.com/p/{text}/", "voir le post")
+    if first and norm(text) in NAME_LINKS and "@" not in text:
+        return a(NAME_LINKS[norm(text)], text)
+    if "@" in text:
+        out, last = [], 0
+        for m in AT.finditer(text):
+            out.append(html.escape(text[last:m.start()]))
+            out.append(a(f"https://www.instagram.com/{m.group(1)}/", m.group(0)))
+            last = m.end()
+        out.append(html.escape(text[last:]))
+        return "".join(out)
     if header == "Date" and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
         y, m, d = text.split("-")
         return f'<span data-sort="{text}">{d}/{m}/{y}</span>'
@@ -62,7 +127,8 @@ def table(headers, rows):
     body = []
     for row in rows:
         tds = "".join(
-            f'<td{" class=\"num\"" if h in NUMERIC else ""}>{cell(h, v)}</td>' for h, v in zip(headers, row))
+            f'<td{" class=\"num\"" if h in NUMERIC else ""}>{cell(h, v, i == 0 or h == "Compte")}</td>'
+            for i, (h, v) in enumerate(zip(headers, row)))
         body.append(f"<tr>{tds}</tr>")
     return (f'<div class="table"><table><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
@@ -143,20 +209,24 @@ INDEX = """
 <h1>Biscuiterie en ligne fait maison à Kénitra</h1>
 <p class="lead">Cookies et biscuits, en gamme classique et en gamme healthy, produits dans le garage de 40 m²
 et vendus en ligne : Instagram, WhatsApp, expédition dans tout le Maroc, Glovo et revendeurs en complément.</p>
-<p class="verdict"><strong>Verdict : GO sous conditions, en démarrage léger.</strong> Besoin total ≈ 78 000 MAD
-(matériel minimum + 3 mois de charges). Le projet couvre ses frais dès ≈ 3,5 commandes par jour, mais ne paie
-correctement la famille qu'à partir de ≈ 10 commandes par jour. Conditions : 50 précommandes payées et
-3 revendeurs avant l'achat du matériel pro, autorisation ONSSA avant toute vente, coût matière ≤ 45 %,
-arrêt ou changement de cap sous 6 commandes par jour au 6e mois.</p>
+<p class="verdict"><strong>Commencer à la maison, passer au garage ensuite.</strong> Démarrer dans la cuisine
+coûte ≈ 4 000 DH (four 849 DH et batteur 199 DH sur Jumia, le reste estimé), contre ≈ 78 000 DH pour le garage.
+Avec 3 boxes (cookies classiques, cookies healthy, brownies), il faut vendre ≈ 8 boîtes par semaine pour
+rembourser le matériel en 3 mois, et ≈ 15 pour gagner ≈ 3 000 DH par mois. Le garage (≈ 10 commandes par jour
+pour payer la famille) vient quand la demande est prouvée. Avant de vendre : demander à l'ONSSA de Kénitra
+ce qu'il exige pour une production à domicile, car les textes ne prévoient pas de règle particulière.</p>
 <div class="cards">
-  <a class="card" href="etude.html"><h2>Étude de faisabilité</h2>
+  <a class="card" href="maison.html"><h2>Démarrer à la maison</h2>
+    <p>3 boxes, matériel à ≈ 4 000 DH, coût et prix de chaque boîte, nombre de boîtes à vendre
+    par semaine, règles ONSSA et premier mois semaine par semaine.</p></a>
+  <a class="card" href="etude.html"><h2>Étude garage (biscuiterie)</h2>
     <p>Marché, concurrence, gamme de 10 produits avec coûts, équipement du garage, réglementation,
     3 scénarios, marketing, risques et plan sur 90 jours.</p></a>
   <a class="card" href="analyse-sans-gluten.html"><h2>Première analyse</h2>
     <p>Pâtisserie sans sucre ajouté et sans gluten : demande (diabète, maladie cœliaque),
     règles du « sans gluten », coût d'une boîte et plan de test sur 6 semaines.</p></a>
   <a class="card" href="concurrence.html"><h2>Concurrence</h2>
-    <p>Pâtisseries sur commande de Kénitra et leurs sites web, acteurs sans gluten / sans sucre
+    <p>40 pâtisseries sur commande avec leurs sites web et Instagram, acteurs sans gluten / sans sucre
     à Kénitra, Rabat, Salé et Casablanca.</p></a>
   <a class="card" href="tendances.html"><h2>Produits qui marchent</h2>
     <p>109 publications Instagram de 15 comptes : produits les plus courants,
@@ -165,17 +235,21 @@ arrêt ou changement de cap sous 6 commandes par jour au 6e mois.</p>
     <p>Petits vendeurs en ligne, pâtissières recommandées dans les groupes Facebook,
     boutiques et demandes des habitants depuis 2019.</p></a>
   <a class="card" href="glovo.html"><h2>Glovo Rabat et Casablanca</h2>
-    <p>114 établissements des rayons Sucré et Boulangerie, dont 59 vraies pâtisseries,
+    <p>115 établissements des rayons Sucré et Boulangerie, dont 59 vraies pâtisseries,
     avec notes, avis et promotions.</p></a>
 </div>
-<h2>Prochaine étape</h2>
-<p>Jours 1 à 15 : mettre au point 10 recettes au four domestique, calculer leur coût et tester leur conservation.
-Jours 16 à 35 : 30 dégustations, offre de précommande, démarchage de 5 revendeurs et 10 entreprises.
-Le garage n'est aménagé qu'après 50 précommandes payées et 3 revendeurs d'accord.</p>
+<h2>Prochaine étape : le premier mois</h2>
+<ol>
+<li><strong>Semaine 1 :</strong> acheter le four, le batteur et le petit matériel ; tester les 3 recettes ; demander les prix à 2 grossistes.</li>
+<li><strong>Semaine 2 :</strong> appeler ou visiter l'ONSSA de Kénitra ; faire goûter 20 boîtes à la famille et aux amis.</li>
+<li><strong>Semaine 3 :</strong> ouvrir Instagram et WhatsApp Business, faire les photos, fixer les prix.</li>
+<li><strong>Semaine 4 :</strong> premières commandes des proches et de leurs contacts. Objectif : 8 boîtes dans la semaine.</li>
+</ol>
 """
 
 
 def main():
+    collect_links()
     DATA.mkdir(exist_ok=True)
     for name, (headers, rows) in SHEETS.items():
         write_csv(name, headers, rows)
