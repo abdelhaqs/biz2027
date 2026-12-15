@@ -13,6 +13,8 @@
 | `tendances.html` | Tendances par catégorie et 109 publications Instagram (liste filtrable) |
 | `marche-local.html` | Signaux de demande dans les groupes Facebook, petits vendeurs en ligne, pâtissières recommandées, boutiques ; Instagram, Facebook et annonces de 63 vendeurs de Kénitra ; 46 nouveaux vendeurs (annuaires) ; comptes TikTok, chaînes YouTube et sites web healthy avec prix |
 | `glovo.html` | 115 établissements Glovo des rayons Sucré et Boulangerie à Rabat et Casablanca (liste filtrable), avec leurs Instagram, Facebook et autres fiches |
+| `sans-gluten-sucre-casa-rabat.html` | 525 articles sans gluten ou sans sucre relevés le 15/12 sur les sites de 10 enseignes de Casablanca et Rabat (liste filtrable), et les 138 enseignes vérifiées |
+| `fiches-techniques.html` | Fiches techniques de 10 articles (5 sans gluten, 5 sans sucre ajouté) : ingrédients, méthode, cuisson, coût matière estimé, sources |
 
 **Avant de rendre le site public :** certains tableaux contiennent des numéros de téléphone de vendeurs et des noms de personnes (pâtissières à domicile, membres de groupes Facebook). Les retirer ou les masquer d'abord.
 
@@ -24,7 +26,7 @@ L'étude garage (biscuiterie dans un garage de 40 m²) a été retirée pour le 
 
 ## Mettre à jour
 
-Textes dans `src/*.md`, données dans `src/data.py`, `src/glovo.csv` et `src/feuilles/*.csv` (onglets ajoutés le 15/12 : réseaux et annonces, nouveaux vendeurs, TikTok, YouTube, sites web). Puis :
+Textes dans `src/*.md`, données dans `src/data.py`, `src/glovo.csv` et `src/feuilles/*.csv` (onglets ajoutés le 15/12 : réseaux et annonces, nouveaux vendeurs, TikTok, YouTube, sites web, articles sans gluten / sans sucre de Casablanca et Rabat). Puis :
 
 ```bash
 pip install markdown

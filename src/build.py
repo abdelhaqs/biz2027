@@ -27,6 +27,8 @@ FEUILLES = {
     "youtube-chaines": "youtube.csv",
     "sites-web-patisseries": "sites-web.csv",
     "reseaux-glovo": "reseaux-glovo.csv",
+    "sans-gluten-sucre-casa-rabat": "sans-gluten-sucre-casa-rabat.csv",
+    "enseignes-sans-gluten-sucre-casa-rabat": "enseignes-sans-gluten-sucre-casa-rabat.csv",
 }
 for _key, _file in FEUILLES.items():
     with open(Path(__file__).parent / "feuilles" / _file, encoding="utf-8") as _f:
@@ -46,6 +48,8 @@ PAGES = [
     ("tendances.html", "tendances.md", "Produits qui marchent"),
     ("marche-local.html", "marche-local.md", "Marché local"),
     ("glovo.html", "glovo.md", "Glovo Rabat et Casablanca"),
+    ("sans-gluten-sucre-casa-rabat.html", "sans-gluten-sucre-casa-rabat.md", "Sans gluten et sans sucre Casa-Rabat"),
+    ("fiches-techniques.html", "fiches-techniques.md", "Fiches techniques"),
 ]
 
 FILTER_JS = """<script>
@@ -321,6 +325,12 @@ ce qu'il exige pour une production à domicile, car les textes ne prévoient pas
   <a class="card" href="glovo.html"><h2>Glovo Rabat et Casablanca</h2>
     <p>115 établissements des rayons Sucré et Boulangerie, dont 59 vraies pâtisseries,
     avec notes, avis, promotions, Instagram et Facebook.</p></a>
+  <a class="card" href="sans-gluten-sucre-casa-rabat.html"><h2>Sans gluten et sans sucre Casa-Rabat</h2>
+    <p>525 articles sans gluten ou sans sucre relevés sur les sites de 10 enseignes,
+    sur 138 vérifiées à Casablanca et Rabat, avec prix et lien vers chaque produit.</p></a>
+  <a class="card" href="fiches-techniques.html"><h2>Fiches techniques</h2>
+    <p>10 articles (5 sans gluten, 5 sans sucre ajouté) : ingrédients en grammes,
+    méthode, cuisson, coût matière estimé et prix du modèle.</p></a>
 </div>
 <h2>Prochaine étape : le premier mois</h2>
 <ol>
