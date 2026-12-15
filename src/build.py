@@ -39,8 +39,9 @@ DATA = OUT / "data"
 
 PAGES = [
     ("maison.html", "maison.md", "Démarrer à la maison"),
-    ("etude.html", "biscuiterie.md", "Étude garage"),
-    ("analyse-sans-gluten.html", "analyse-sans-gluten.md", "Première analyse"),
+    ("analyse-patisserie-general.html", "analyse-patisserie-general.md", "Analyse pâtisserie"),
+    ("analyse-sans-gluten.html", "analyse-sans-gluten.md", "Analyse sans gluten"),
+    ("analyse-sans-sucre.html", "analyse-sans-sucre.md", "Analyse sans sucre"),
     ("concurrence.html", "concurrence.md", "Concurrence"),
     ("tendances.html", "tendances.md", "Produits qui marchent"),
     ("marche-local.html", "marche-local.md", "Marché local"),
@@ -288,24 +289,26 @@ données brutes dans le dossier <code>data/</code></footer>
 
 INDEX = """
 <h1>Biscuiterie en ligne fait maison à Kénitra</h1>
-<p class="lead">Cookies et biscuits, en gamme classique et en gamme healthy, produits dans le garage de 40 m²
+<p class="lead">Cookies et biscuits, en gamme classique et en gamme healthy, produits à la maison
 et vendus en ligne : Instagram, WhatsApp, expédition dans tout le Maroc, Glovo et revendeurs en complément.</p>
-<p class="verdict"><strong>Commencer à la maison, passer au garage ensuite.</strong> Démarrer dans la cuisine
-coûte ≈ 4 000 DH (four 849 DH et batteur 199 DH sur Jumia, le reste estimé), contre ≈ 78 000 DH pour le garage.
+<p class="verdict"><strong>Commencer à la maison.</strong> Démarrer dans la cuisine
+coûte ≈ 4 000 DH (four 849 DH et batteur 199 DH sur Jumia, le reste estimé).
 Avec 3 boxes (cookies classiques, cookies healthy, brownies), il faut vendre ≈ 8 boîtes par semaine pour
-rembourser le matériel en 3 mois, et ≈ 15 pour gagner ≈ 3 000 DH par mois. Le garage (≈ 10 commandes par jour
-pour payer la famille) vient quand la demande est prouvée. Avant de vendre : demander à l'ONSSA de Kénitra
+rembourser le matériel en 3 mois, et ≈ 15 pour gagner ≈ 3 000 DH par mois. Avant de vendre : demander à l'ONSSA de Kénitra
 ce qu'il exige pour une production à domicile, car les textes ne prévoient pas de règle particulière.</p>
 <div class="cards">
   <a class="card" href="maison.html"><h2>Démarrer à la maison</h2>
     <p>3 boxes, matériel à ≈ 4 000 DH, coût et prix de chaque boîte, nombre de boîtes à vendre
     par semaine, règles ONSSA et premier mois semaine par semaine.</p></a>
-  <a class="card" href="etude.html"><h2>Étude garage (biscuiterie)</h2>
-    <p>Marché, concurrence, gamme de 10 produits avec coûts, équipement du garage, réglementation,
-    3 scénarios, marketing, risques et plan sur 90 jours.</p></a>
-  <a class="card" href="analyse-sans-gluten.html"><h2>Première analyse</h2>
-    <p>Pâtisserie sans sucre ajouté et sans gluten : demande (diabète, maladie cœliaque),
-    règles du « sans gluten », coût d'une boîte et plan de test sur 6 semaines.</p></a>
+  <a class="card" href="analyse-patisserie-general.html"><h2>Analyse pâtisserie</h2>
+    <p>Pourquoi la pâtisserie, tendance, concurrence sur Glovo à Kénitra, statut
+    et plan de test sur 6 semaines.</p></a>
+  <a class="card" href="analyse-sans-gluten.html"><h2>Analyse sans gluten</h2>
+    <p>Maladie cœliaque, règle du zéro farine de blé, label « Sans Gluten »,
+    prix de la farine et le modèle Pâtisserie Katia.</p></a>
+  <a class="card" href="analyse-sans-sucre.html"><h2>Analyse sans sucre</h2>
+    <p>Diabète, « sans sucre ajouté » plutôt que « pour diabétiques »,
+    coût et marge d'une boîte aux dattes ou à l'érythritol.</p></a>
   <a class="card" href="concurrence.html"><h2>Concurrence</h2>
     <p>40 pâtisseries sur commande avec leurs sites web, Instagram et pages Facebook, acteurs sans gluten / sans sucre
     à Kénitra, Rabat, Salé et Casablanca.</p></a>

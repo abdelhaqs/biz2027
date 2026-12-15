@@ -2,7 +2,7 @@
 
 Étude du 15 décembre 2026. Document d'origine : [Étude de faisabilité simple – Pâtisserie à la maison](https://claude.ai/artifact/6zr2yFuopfSY3UZThkgyQb). Légende : ✅ prix vérifié en ligne le 15/12/2026 · ≈ estimation à confirmer.
 
-<p class="verdict"><strong>En bref :</strong> on peut commencer à la maison avec environ <strong>4 000 DH</strong>, au lieu des 78 000 DH de la version garage (<a href="etude.html">étude complète</a>). Il faut vendre environ <strong>8 boîtes par semaine</strong> pour rembourser le matériel en 3 mois, et environ <strong>15 par semaine</strong> pour gagner autour de 3 000 DH par mois. Avant de vendre au public, il faut demander à l'ONSSA de Kénitra ce qui est exigé pour une production à domicile.</p>
+<p class="verdict"><strong>En bref :</strong> on peut commencer à la maison avec environ <strong>4 000 DH</strong>. Il faut vendre environ <strong>8 boîtes par semaine</strong> pour rembourser le matériel en 3 mois, et environ <strong>15 par semaine</strong> pour gagner autour de 3 000 DH par mois. Avant de vendre au public, il faut demander à l'ONSSA de Kénitra ce qui est exigé pour une production à domicile.</p>
 
 ## 1. Quoi vendre d'abord (3 produits)
 
@@ -87,5 +87,5 @@ Un four de 45 L cuit environ 2 plaques à la fois, soit 12 à 16 cookies par fou
 
 - Four Royal 45 L à 849 DH et Taurus 45 L à 999 DH : Jumia Maroc et Prograd (recherche Google du 15/12/2026).
 - Batteur CWI à 199 DH : Jumia Maroc (recherche Google du 15/12/2026).
-- Concurrents et prix : feuilles [Pâtisseries sur commande](https://claude.ai/artifact/UDcjXDHRjmG3Hx3L8edhPz) et [Pâtisseries Glovo](https://claude.ai/artifact/QBim8b67HPhytFEiUBAhpk), et l'[étude de la biscuiterie](etude.html).
+- Concurrents et prix : feuilles [Pâtisseries sur commande](https://claude.ai/artifact/UDcjXDHRjmG3Hx3L8edhPz) et [Pâtisseries Glovo](https://claude.ai/artifact/QBim8b67HPhytFEiUBAhpk).
 - ONSSA : communiqué de l'ONSSA sur l'autorisation sanitaire, relayé par Hespress (mai 2022).

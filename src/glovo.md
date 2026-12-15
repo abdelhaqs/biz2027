@@ -6,7 +6,7 @@ Relevé du 14 décembre 2026 : **23 vraies pâtisseries à Rabat et 36 à Casabl
 
 - **Les plus gros sur Glovo :** à Rabat, Rhouni (98 %, 500+ avis), PAUL et Maymana ; à Casablanca, Les Quatre Cerises (98 %, 2k+), Ibrine (2k+), Oliveri et Patti & Co (1k+).
 - **Les cookies ont leurs spécialistes à Casablanca :** Nyc Cookies (317 avis), Biscuit & Milk (169), Popular Cookies & More (114). Le cookie est un produit qui se vend sur Glovo.
-- **Le sans gluten / sans sucre est rare :** Pâtisserie Katia (Casablanca, 96 %, 362 avis) est la référence ; à Rabat, Go Frero vend ses cookies 22 à 35 MAD pièce (voir l'[étude](etude.html)).
+- **Le sans gluten / sans sucre est rare :** Pâtisserie Katia (Casablanca, 96 %, 362 avis) est la référence ; à Rabat, Go Frero vend ses cookies 22 à 35 MAD pièce.
 - **Promotions fréquentes :** de -10 % à -40 % sur produits choisis, surtout chez les chaînes. Il faudra prévoir une marge pour suivre.
 
 ## Méthode et limites
