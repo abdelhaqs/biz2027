@@ -4,13 +4,13 @@
 - **Modèle :** Roseleon, 50 DH la pièce.
 - **Rendement :** 1 cake, moule de 24 cm (adapté), ≈ 500 g.
 - **Cuisson :** 175 °C, 40 min.
-- **Coût matière estimé :** ≈ 25,7 DH la recette, soit **≈ 25,7 DH par cake** (prix du modèle : 50 DH).
+- **Coût matière estimé :** ≈ 24,7 DH la recette, soit **≈ 24,7 DH par cake** (prix du modèle : 50 DH). Avant la recherche de prix du 16/12 : ≈ 25,7 DH.
 
 | Ingrédient | Quantité | Coût estimé (DH) |
 |---|---|---:|
-| Œufs | 3 | 4,5 |
+| Œufs | 3 | 4,4 |
 | Sucre | 140 g | 1,1 |
-| Farine de riz | 60 g | 2,9 |
+| Farine de riz | 60 g | 2,0 |
 | Fécule de maïs | 20 g | 0,8 |
 | Poudre d'amande | 70 g | 10,5 |
 | Levure chimique sans gluten | 5,5 g (½ sachet) | 0,5 |

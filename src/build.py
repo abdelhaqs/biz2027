@@ -391,12 +391,13 @@ def chart_ingredients():
     return bars("Prix au kilo : ingrédients sans gluten et édulcorants", [
         ("Sucre", 8, "≈ 8 DH"),
         ("Farine de blé ordinaire", 8, "6 à 10 DH"),
-        ("Farine de riz sans gluten", 48, "48 DH ✅"),
-        ("Farine de maïs sans gluten", 59, "59 DH ✅"),
-        ("Poudre d'amande", 150, "≈ 150 DH"),
-        ("Xylitol", 458, "458 DH ✅"),
-        ("Érythritol", 538, "538 DH ✅"),
-    ], note="✅ prix normal lu le 15/12/2026 sur Marjane Mall ou Parachezvous (moins cher en promotion), ≈ estimation. L'érythritol sucre ≈ 30 % moins que le sucre : il en faut ≈ 1,3 g pour 1 g de sucre.")
+        ("Farine de maïs sans gluten", 29, "29 DH ✅ promo"),
+        ("Farine de riz sans gluten", 34, "34 DH ✅ promo (29 DH chez Goji, épuisée)"),
+        ("Poudre d'amande", 150, "≈ 150 DH (≈ 196 DH en ligne)"),
+        ("Cacao en poudre", 197, "197 DH ✅ promo"),
+        ("Xylitol", 310, "310 DH ✅ promo"),
+        ("Érythritol", 360, "360 DH ✅ promo"),
+    ], note="✅ prix le plus bas trouvé en stock le 16/12/2026 sur Jumia, Marjane Mall ou Parachezvous, souvent en promotion, ≈ estimation. L'érythritol sucre ≈ 30 % moins que le sucre : il en faut ≈ 1,3 g pour 1 g de sucre.")
 
 
 def chart_boite_healthy():
@@ -408,15 +409,12 @@ def chart_boite_healthy():
 
 
 def chart_fiches():
-    rows = [("Brownie sans gluten", 6.2, 18), ("Ghriba aux amandes", 29.9, 55), ("Fekkas aux amandes", 18.6, 60),
-            ("Madeleines (12)", 27.7, 35), ("Cake citron", 25.7, 50), ("Cookies sans sucre", 38.5, 55),
-            ("Cornes de gazelle au xylitol (6)", 13.8, 29), ("Cake marbré à l'érythritol", 60.5, 69),
-            ("Brioche beldi à la stévia (6)", 16.7, 48), ("Cookies cacahuète à l'érythritol (8)", 108.9, 35)]
+    rows = [("Brownie sans gluten", 6.1, 18), ("Ghriba aux amandes", 29.8, 55), ("Fekkas aux amandes", 17.3, 60), ("Madeleines (12)", 26.4, 35), ("Cake citron", 24.7, 50), ("Cookies sans sucre", 32.3, 55), ("Cornes de gazelle au xylitol (6)", 12.0, 29), ("Cake marbré à l'érythritol", 51.7, 69), ("Brioche beldi à la stévia (6)", 16.6, 48), ("Cookies cacahuète à l'érythritol (8)", 76.3, 35)]
     items = [(f'<a href="fiches-techniques.html#fiche-{i}">{n}</a>', [min(c, p), max(p - c, 0)],
               f"{str(c).replace('.', ',')} / {p} DH") for i, (n, c, p) in enumerate(rows, 1)]
     return stacked("Les 10 fiches techniques : coût des ingrédients face au prix du modèle", items,
                    ["Coût des ingrédients", "Écart avec le prix du modèle"],
-                   note="Coût des ingrédients seuls, sans emballage ni énergie. Les cookies au beurre de cacahuète coûtent plus cher (≈ 109 DH) que le prix du modèle (35 DH) : à revoir avant de vendre.")
+                   note="Coût des ingrédients seuls, sans emballage ni énergie. Prix des ingrédients relevés le 16/12/2026, souvent en promo. Les cookies au beurre de cacahuète coûtent plus cher (≈ 76 DH) que le prix du modèle (35 DH) : à revoir avant de vendre.")
 
 
 def chart_casa_enseignes():

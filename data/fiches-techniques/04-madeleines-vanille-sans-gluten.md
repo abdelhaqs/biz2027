@@ -4,18 +4,18 @@
 - **Modèle :** Koulhani, 35 DH les 12.
 - **Rendement :** 21 madeleines de 30 g, soit 1,75 sachet de 12.
 - **Cuisson :** 250 °C pendant 1 min, puis 17 min four éteint.
-- **Coût matière estimé :** ≈ 48,5 DH la recette, soit **≈ 27,7 DH par sachet de 12** (prix du modèle : 35 DH).
+- **Coût matière estimé :** ≈ 46,2 DH la recette, soit **≈ 26,4 DH par sachet de 12** (prix du modèle : 35 DH). Avant la recherche de prix du 16/12 : ≈ 27,7 DH.
 
 | Ingrédient | Quantité | Coût estimé (DH) |
 |---|---|---:|
-| Œufs entiers | 145 g (≈ 3) | 4,5 |
+| Œufs entiers | 145 g (≈ 3) | 4,4 |
 | Sucre | 135 g | 1,1 |
 | Miel | 33 g | 5,0 |
 | Lait entier | 35 g | 0,3 |
 | Levure chimique sans gluten | 7 g | 0,7 |
 | Beurre fondu | 160 g | 16,0 |
-| Farine de riz | 70 g | 3,4 |
-| Farine de maïs | 40 g | 2,4 |
+| Farine de riz | 70 g | 2,4 |
+| Farine de maïs | 40 g | 1,2 |
 | Fécule de pomme de terre | 50 g | 2,0 |
 | Poudre d'amande | 20 g | 3,0 |
 | Gomme de caroube ou xanthane (adapté) | 0,75 g | 0,3 |

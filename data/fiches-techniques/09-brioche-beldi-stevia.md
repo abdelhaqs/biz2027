@@ -4,14 +4,14 @@
 - **Modèle :** Equilibri, 48 DH le pack de 6.
 - **Rendement :** 6 petites brioches de ≈ 80 g (adapté), soit 1 pack.
 - **Cuisson :** 180 °C, ≈ 15 min.
-- **Coût matière estimé :** ≈ 16,7 DH la recette, soit **≈ 16,7 DH par pack de 6** (prix du modèle : 48 DH).
+- **Coût matière estimé :** ≈ 16,6 DH la recette, soit **≈ 16,6 DH par pack de 6** (prix du modèle : 48 DH). Avant la recherche de prix du 16/12 : ≈ 16,7 DH.
 
 | Ingrédient | Quantité | Coût estimé (DH) |
 |---|---|---:|
 | Farine T55 (30 à 50 % de complète possible) | 240 g | 1,9 |
 | Levure boulangère | 8 g | 1,0 |
 | Eau tiède | 30 ml | — |
-| Œufs | 3 | 4,5 |
+| Œufs | 3 | 4,4 |
 | Beurre (converti, approximatif) | ≈ 60 g | 6,0 |
 | Sel | 1 pincée | — |
 | Stévia en poudre (équivalent de 30 g de sucre, adapté) | selon l'emballage | 1,0 |

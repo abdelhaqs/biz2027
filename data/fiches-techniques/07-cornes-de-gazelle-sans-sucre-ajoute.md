@@ -4,12 +4,12 @@
 - **Modèle :** Green Village (gamme Oum Made), 29 DH les 6 (version keto à la farine d'amande).
 - **Rendement :** ≈ 15 cornes, soit 2,5 sachets de 6.
 - **Cuisson :** 170 °C, 15 à 18 min.
-- **Coût matière estimé :** ≈ 34,4 DH la recette, soit **≈ 13,8 DH par sachet de 6** (prix du modèle : 29 DH).
+- **Coût matière estimé :** ≈ 30,0 DH la recette, soit **≈ 12,0 DH par sachet de 6** (prix du modèle : 29 DH). Avant la recherche de prix du 16/12 : ≈ 13,8 DH.
 
 | Ingrédient | Quantité | Coût estimé (DH) |
 |---|---|---:|
 | Farce : poudre d'amande | 100 g | 15,0 |
-| Farce : xylitol en poudre (adapté, remplace le miel) | 30 g | 13,7 |
+| Farce : xylitol en poudre (adapté, remplace le miel) | 30 g | 9,3 |
 | Farce : fleur d'oranger | 15 ml | 0,5 |
 | Farce : cannelle | 1 g | 0,2 |
 | Pâte : farine complète | 150 g | 1,5 |

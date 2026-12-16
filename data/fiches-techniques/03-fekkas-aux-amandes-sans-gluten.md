@@ -4,17 +4,17 @@
 - **Modèle :** Roseleon, 60 DH la boîte ; Koulhani, 60 DH les 250 g.
 - **Rendement :** ≈ 30 biscuits, ≈ 850 g après cuisson (estimé), soit ≈ 3,4 boîtes de 250 g.
 - **Cuisson :** 180 °C, ≈ 25 min puis 10 à 15 min (température de la 2e cuisson supposée).
-- **Coût matière estimé :** ≈ 63,2 DH la recette, soit **≈ 18,6 DH par boîte de 250 g** (prix du modèle : 60 DH).
+- **Coût matière estimé :** ≈ 58,9 DH la recette, soit **≈ 17,3 DH par boîte de 250 g** (prix du modèle : 60 DH). Avant la recherche de prix du 16/12 : ≈ 18,6 DH.
 
 | Ingrédient | Quantité | Coût estimé (DH) |
 |---|---|---:|
-| Farine de riz (adapté) | 300 g | 14,4 |
+| Farine de riz (adapté) | 300 g | 10,2 |
 | Fécule de maïs (adapté) | 150 g | 6,0 |
 | Poudre d'amande (adapté) | 50 g | 7,5 |
 | Gomme xanthane (adapté) | 3 g | 1,5 |
 | Amandes entières | 200 g | 24,0 |
 | Sucre | 120 g | 1,0 |
-| Œufs | 3 | 4,5 |
+| Œufs | 3 | 4,4 |
 | Huile neutre | 92 g (10 cl, converti) | 1,8 |
 | Levure chimique sans gluten | 11 g (1 sachet) | 1,0 |
 | Sucre vanillé | 7,5 g (1 sachet) | 0,5 |

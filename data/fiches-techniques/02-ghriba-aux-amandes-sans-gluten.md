@@ -4,7 +4,7 @@
 - **Modèle :** Roseleon, ghriba bahla 50 DH la boîte ; Koulhani, 55 DH les 250 g.
 - **Rendement :** 20 à 24 pièces d'environ 18 g, soit ≈ 420 g, ≈ 1,7 boîte de 250 g.
 - **Cuisson :** 175 °C, 10 à 12 min.
-- **Coût matière estimé :** ≈ 50,8 DH la recette, soit **≈ 29,9 DH par boîte de 250 g** (prix du modèle : 55 DH).
+- **Coût matière estimé :** ≈ 50,6 DH la recette, soit **≈ 29,8 DH par boîte de 250 g** (prix du modèle : 55 DH). Avant la recherche de prix du 16/12 : ≈ 29,9 DH.
 
 | Ingrédient | Quantité | Coût estimé (DH) |
 |---|---|---:|
@@ -13,7 +13,7 @@
 | Levure chimique sans gluten | 4 g (converti) | 0,5 |
 | Zeste de citron | 1 citron | 2,0 |
 | Extrait de vanille | 5 g (converti) | 1,5 |
-| Jaunes d'œufs | 4 | 6,0 |
+| Jaunes d'œufs | 4 | 5,8 |
 | Beurre mou | 56 g (converti) | 5,6 |
 | Sucre glace (enrobage) | ≈ 40 g (estimé) | 0,8 |
 | Amandes entières émondées (décor) | ≈ 30 g (estimé) | 3,6 |

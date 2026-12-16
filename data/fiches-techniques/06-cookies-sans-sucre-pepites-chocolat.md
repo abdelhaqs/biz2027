@@ -4,14 +4,14 @@
 - **Modèle :** Roseleon, 55 DH la boîte.
 - **Rendement :** 12 cookies, soit 2 boîtes de 6 (hypothèse).
 - **Cuisson :** 180 °C, 8 à 10 min.
-- **Coût matière estimé :** ≈ 77,1 DH la recette, soit **≈ 38,5 DH par boîte** (prix du modèle : 55 DH).
+- **Coût matière estimé :** ≈ 64,6 DH la recette, soit **≈ 32,3 DH par boîte** (prix du modèle : 55 DH). Avant la recherche de prix du 16/12 : ≈ 38,5 DH.
 
 | Ingrédient | Quantité | Coût estimé (DH) |
 |---|---|---:|
 | Poudre d'amande | 110 g | 16,5 |
 | Levure chimique sans gluten | 2 g (converti) | 0,2 |
 | Sel | 1,5 g | — |
-| Érythritol en poudre | 70 g | 37,7 |
+| Érythritol en poudre | 70 g | 25,2 |
 | Beurre doux pommade | 70 g | 7,0 |
 | Œuf | 1 | 1,5 |
 | Extrait de vanille | 13 g (converti) | 3,0 |
@@ -26,6 +26,6 @@
 5. Couper 12 tranches, aplatir légèrement sur plaque.
 6. Cuire jusqu'à ce que les bords dorent ; laisser durcir 15 min sur la plaque.
 
-**À savoir :** Les pépites doivent être sucrées avec un polyol ou à la stévia. L'érythritol fait la moitié du coût : au prix promo du 15/12, la boîte revient à ≈ 32 DH. Allergènes : amande, œuf, lait.
+**À savoir :** Les pépites doivent être sucrées avec un polyol ou à la stévia. L'érythritol reste le premier poste de coût : le coût ci-dessus suppose le prix promo de Parachezvous (360 DH le kg) ; au prix normal (538 DH le kg), la boîte revient à ≈ 38,5 DH. Allergènes : amande, œuf, lait.
 
 **Source :** [Cookies con pepitas de chocolate keto (Diet Doctor)](https://www.dietdoctor.com/es/?p=169855).
