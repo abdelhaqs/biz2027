@@ -70,3 +70,9 @@ tr.doute td:first-child { box-shadow: inset 3px 0 0 #f0b400; }
 details.liste, details.sources { margin: 12px 0 24px; }
 details > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 @media (max-width: 560px) { .bar-row { grid-template-columns: 1fr auto; } .bar-track { grid-column: 1 / -1; order: 3; } }
+details.fiche { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; margin: 10px 0; background: var(--soft); }
+details.fiche[open] { background: transparent; }
+details.fiche > summary { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+details.fiche > summary .muted { font-weight: 400; font-size: 13px; }
+details.fiche[open] > summary { margin-bottom: 10px; }
+.fiche-actions button { margin-right: 8px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--soft); color: var(--accent); font: inherit; font-size: 14px; cursor: pointer; }

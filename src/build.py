@@ -250,6 +250,39 @@ def write_csv(name, headers, rows):
         w.writerows(rows)
 
 
+# ------------------------------------------------- fiches techniques ---
+
+FICHES = DATA / "fiches-techniques"
+
+FICHES_JS = """<script>
+function toutesFiches(ouvrir){document.querySelectorAll('details.fiche').forEach(function(d){d.open=ouvrir;});}
+function ouvrirFiche(){var d=document.getElementById(location.hash.slice(1));
+if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView();}}
+window.addEventListener('hashchange',ouvrirFiche);ouvrirFiche();
+</script>"""
+
+
+def fiches_html():
+    """One folded block per file in data/fiches-techniques/*.md (« # N. Titre » on line 1)."""
+    out = ['<p class="fiche-actions"><button type="button" onclick="toutesFiches(true)">Tout ouvrir</button>'
+           '<button type="button" onclick="toutesFiches(false)">Tout fermer</button></p>']
+    for f in sorted(FICHES.glob("*.md")):
+        first, rest = f.read_text(encoding="utf-8").split("\n", 1)
+        m = re.match(r"#\s*(\d+)\.\s*(.+)", first)
+        n, titre = m.group(1), m.group(2).strip()
+        gamme = re.search(r"\*\*Gamme :\*\* ([^.\n]+)", rest)
+        cout = re.search(r"soit \*\*(≈ [^*]+)\*\* \(prix du modèle : ([^)]+)\)", rest)
+        meta = " · ".join(x for x in [gamme.group(1) if gamme else "",
+                                      f"{cout.group(1)}, modèle à {cout.group(2)}" if cout else ""] if x)
+        corps = markdown.markdown(rest, extensions=["tables", "sane_lists"])
+        corps = corps.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
+        corps = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', corps)
+        lien = f'<p class="muted">Fichier : <a href="data/fiches-techniques/{f.name}">data/fiches-techniques/{f.name}</a></p>'
+        out.append(f'<details class="fiche" id="fiche-{int(n)}"><summary><span>{n}. {html.escape(titre)}</span>'
+                   f' <span class="muted">{html.escape(meta)}</span></summary>{corps}{lien}</details>')
+    return "".join(out) + FICHES_JS
+
+
 def convert(md_text):
     headers, rows = PUBLICATIONS
     md_text = md_text.replace("{{nb_pub}}", str(len(rows)))
@@ -262,6 +295,8 @@ def convert(md_text):
         kind, key, opt = m.group(1) or "table", m.group(2), m.group(3)
         if kind == "chart":
             return CHARTS[key]()
+        if kind == "fiches":
+            return fiches_html()
         if key == "tendances":
             return table(*tendances())
         headers, rows = VIEWS[key] if key in VIEWS else SHEETS[key]
@@ -271,7 +306,7 @@ def convert(md_text):
             return liste(headers, rows, LISTES.get(key, "nom, ville…"))
         return table(headers, rows)
 
-    return re.sub(r"(?:<p>)?\{\{(?:(table|liste|chart):)?([\w-]+)(?:\|(\w+))?\}\}(?:</p>)?", repl, html_out)
+    return re.sub(r"(?:<p>)?\{\{(?:(table|liste|chart|fiches):)?([\w-]+)(?:\|(\w+))?\}\}(?:</p>)?", repl, html_out)
 
 # ---------------------------------------------------------------- charts ---
 
@@ -377,8 +412,8 @@ def chart_fiches():
             ("Madeleines (12)", 27.7, 35), ("Cake citron", 25.7, 50), ("Cookies sans sucre", 38.5, 55),
             ("Cornes de gazelle au xylitol (6)", 13.8, 29), ("Cake marbré à l'érythritol", 60.5, 69),
             ("Brioche beldi à la stévia (6)", 16.7, 48), ("Cookies cacahuète à l'érythritol (8)", 108.9, 35)]
-    items = [(f'<a href="fiches-techniques.html">{n}</a>', [min(c, p), max(p - c, 0)],
-              f"{str(c).replace('.', ',')} / {p} DH") for n, c, p in rows]
+    items = [(f'<a href="fiches-techniques.html#fiche-{i}">{n}</a>', [min(c, p), max(p - c, 0)],
+              f"{str(c).replace('.', ',')} / {p} DH") for i, (n, c, p) in enumerate(rows, 1)]
     return stacked("Les 10 fiches techniques : coût des ingrédients face au prix du modèle", items,
                    ["Coût des ingrédients", "Écart avec le prix du modèle"],
                    note="Coût des ingrédients seuls, sans emballage ni énergie. Les cookies au beurre de cacahuète coûtent plus cher (≈ 109 DH) que le prix du modèle (35 DH) : à revoir avant de vendre.")

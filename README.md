@@ -8,7 +8,7 @@
 | `sans-gluten-sucre.html` | Sans gluten et sans sucre : demande, règles, prix des ingrédients, 525 articles relevés à Casablanca et Rabat, coût des 10 fiches (graphiques et listes filtrables) |
 | `concurrence.html` | Concurrence : acteurs healthy de Kénitra, Rabat et Salé, 40 pâtisseries sur commande, Glovo Kénitra, Rabat et Casablanca (graphiques et listes filtrables) |
 | `marche-local.html` | Marché local et tendances : demandes des habitants, produits qui font réagir sur Instagram, vendeurs avec Instagram ou Facebook à suivre |
-| `fiches-techniques.html` | 10 fiches techniques sans gluten ou sans sucre |
+| `fiches-techniques.html` | 10 fiches techniques sans gluten ou sans sucre, une par bloc repliable (bouton « Tout ouvrir / Tout fermer »). Chaque fiche est un fichier Markdown dans `data/fiches-techniques/` : pour la modifier, éditer ce fichier puis relancer `python3 src/build.py` |
 
 **Avant de rendre le site public :** les pages n'affichent plus de numéros de téléphone, mais les fichiers `data/*.csv` en contiennent encore, ainsi que des noms de pâtissières à domicile. Les retirer ou les masquer d'abord.
 
